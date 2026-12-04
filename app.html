@@ -648,6 +648,8 @@ details summary { cursor: pointer; }
   .solo.report #view > .ib-head, .solo.report #view > #survey, .solo.report #view > p { grid-column: 1 / -1; }
   .solo.report .ib-meta { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
+.page-head #backSlot { flex-wrap: wrap; }
+.page-head .btn { white-space: nowrap; }
 
   </style>
 </head>
@@ -1564,6 +1566,17 @@ const PAGES = {
           ${list.length ? `<a class="btn ${all ? "" : "primary"} small" href="?p=check&class=${c.id}">${all ? "기록 다시 보기" : done ? "이어서 기록하기" : "기록하기"}</a>` : `<a class="btn small" href="#manage">회원 추가하기</a>`}
         </div>`;
     }).join("") : `<p class="sub">아직 반이 없어요. 아래 반·회원 관리에서 첫 반을 만들어 주세요.</p>`;
+    // 게스트: 맨 위에 "리포트 예시 보기" (학부모가 받는 화면을 바로 확인)
+    if (GUEST && !$("#guestReport")) {
+      const ex = students.find((s) => s.report_token === "demo-s4") || [...students].sort((a, b) => b.progress - a.progress)[0];
+      if (ex) {
+        const a = document.createElement("a");
+        a.id = "guestReport"; a.className = "btn";
+        a.href = `?p=report&t=${ex.report_token}`;
+        a.textContent = "리포트 예시 보기";
+        $("#quick").before(a);
+      }
+    }
     const next = classes.find((c) => (c.students || []).some((s) => !doneToday.has(s.id)));
     $("#quick").href = next ? `?p=check&class=${next.id}` : "#today-anchor";
 
