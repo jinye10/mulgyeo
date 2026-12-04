@@ -573,6 +573,82 @@ body.embed::before { display: none; }
 }
 @media (max-width: 760px) { .side .me #logout { display: inline; font-size: 12.5px; } }
 
+/* =========================================================
+   학부모 리포트: 성장 분석표
+   ========================================================= */
+.ib-sheet { background: var(--glass-strong); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: grid; gap: 12px; box-shadow: var(--shadow); }
+.ib-title { font-size: 15px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); display: flex; gap: 8px; align-items: baseline; }
+.ib-head h1 { font-size: 24px; }
+.ib-meta { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.ib-meta div { padding: 8px 10px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); min-width: 0; }
+.ib-meta dt { font-size: 11px; color: var(--muted); font-weight: 600; }
+.ib-meta dd { margin: 2px 0 0; font-weight: 600; font-size: 14px; overflow-wrap: anywhere; }
+.ib-score-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; }
+.ib-score-num { display: flex; align-items: baseline; gap: 4px; padding: 6px 16px; border-radius: 16px; background: var(--accent-soft); }
+.ib-score-num b { font-size: 52px; line-height: 1; color: var(--accent); letter-spacing: -0.03em; }
+.ib-score-num span { color: var(--muted); font-weight: 600; }
+.ib-progress { height: 10px; }
+details summary { cursor: pointer; }
+.ib-bars { display: grid; gap: 10px; }
+.ib-row { display: grid; grid-template-columns: 84px minmax(0, 1fr) 64px; gap: 10px; align-items: center; }
+.ib-label { display: grid; line-height: 1.3; }
+.ib-label .sub { font-size: 11.5px; }
+.ib-track { position: relative; height: 22px; }
+.ib-zones { display: grid; grid-template-columns: 40fr 40fr 20fr; height: 100%; border-radius: 6px; overflow: hidden; }
+.ib-zones span { border-right: 1px dashed var(--line); background: var(--track); }
+.ib-zones span:nth-child(2) { background: var(--accent-soft); }
+.ib-zones span:last-child { border-right: 0; background: rgba(110, 135, 230, .22); }
+.ib-scale .ib-zones { height: auto; background: none; }
+.ib-scale .ib-zones span { background: none; border: 0; font-size: 11px; color: var(--muted); font-weight: 600; text-align: center; }
+.ib-track i { position: absolute; left: 0; top: 7px; height: 8px; border-radius: 0 4px 4px 0; background: var(--accent); }
+.ib-val { text-align: right; display: flex; gap: 4px; justify-content: flex-end; align-items: baseline; }
+.ib-val b { font-size: 17px; }
+.ib-delta { font-size: 11px; color: var(--muted); font-weight: 600; }
+.ib-delta.up { color: var(--good); }
+.ib-delta.down { color: var(--warn); }
+.ib-row.is-empty { opacity: .55; }
+.ib-body-wrap { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 18px; align-items: center; }
+.ib-body { width: 100%; max-width: 150px; height: auto; }
+.ib-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ib-legend li { display: grid; grid-template-columns: 14px auto 1fr auto; gap: 8px; align-items: center; }
+.ib-legend .sub { font-size: 12px; }
+.ib-legend-v { display: flex; gap: 6px; align-items: center; }
+.ib-dot { width: 14px; height: 14px; border-radius: 4px; background: var(--accent); }
+.ib-drills { list-style: none; margin: 0; padding: 0; display: grid; }
+.ib-drills li { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px dashed var(--line); }
+.ib-drills li:last-child { border-bottom: 0; }
+.ib-goal { background: var(--accent-soft); }
+.ib-chart { width: 100%; height: auto; }
+.ib-axis { font: 11px var(--sans); fill: var(--muted); }
+.ib-val-label { font: 700 12px var(--sans); fill: var(--ink); }
+.ib-hist { min-width: 0; font-size: 13px; }
+.ib-hist th, .ib-hist td { text-align: center; padding: 7px 6px; }
+.ib-hist tbody th { text-align: left; color: var(--muted); font-size: 12px; white-space: nowrap; }
+@media (max-width: 420px) {
+  .ib-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ib-score-num b { font-size: 44px; }
+  .ib-row { grid-template-columns: 70px minmax(0, 1fr) 54px; gap: 8px; }
+  .ib-body-wrap { grid-template-columns: 110px minmax(0, 1fr); gap: 12px; }
+  .ib-legend li { grid-template-columns: 12px auto 1fr; }
+  .ib-legend .part { display: none; }
+}
+
+/* 인쇄·PDF 저장 */
+@media print {
+  body { background: #fff; }
+  body::before, .topbar, .no-print, .back, #toast { display: none !important; }
+  .solo { max-width: none; padding: 0; }
+  .ib-sheet { box-shadow: none; break-inside: avoid; background: #fff; }
+  details { display: none; }
+}
+/* PC에서는 분석표를 두 칸으로 */
+@media (min-width: 900px) {
+  .solo.report { max-width: 920px; }
+  .solo.report #view { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .solo.report #view > .ib-head, .solo.report #view > #survey, .solo.report #view > p { grid-column: 1 / -1; }
+  .solo.report .ib-meta { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
   </style>
 </head>
 <body>
@@ -737,7 +813,7 @@ body.embed::before { display: none; }
 </template>
 <template id="page-report">
 <!-- S6 학부모 성장 리포트 (로그인 없이 링크로 열람) -->
-<main class="solo">
+<main class="solo report">
   <div class="topbar">
     <div class="row" id="backSlot"><span class="brand"><b>물결</b></span></div>
     <div class="right">
@@ -855,7 +931,7 @@ body.embed::before { display: none; }
 // (브라우저 탭을 닫으면 예시 데이터는 처음 상태로 돌아갑니다)
 // =========================================================
 window.MulgyeolDemo = (function () {
-  const KEY = "mg-demo-db-v4";
+  const KEY = "mg-demo-db-v5";
   const pad = (n) => String(n).padStart(2, "0");
   const ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
@@ -915,6 +991,14 @@ window.MulgyeolDemo = (function () {
       const drills = db.drills.filter((d) => d.level === level);
       const setAll = (date, done) => drills.forEach((d, i) =>
         db.records.push({ student_id: sid, drill_id: d.id, lesson_date: date, status: i < done ? "done" : i === done ? "doing" : "none" }));
+      // 두세 달 전 기록 (변화 추이용)
+      [[-75, Math.max(prevDone - 2, 0), 5], [-45, Math.max(prevDone - 1, 0), 6]].forEach(([off, dn, cnt]) => {
+        for (let j = 0; j < cnt; j++) {
+          const date = ymd(addDays(monthStart, off + j * 4));
+          if (j === cnt - 1) setAll(date, dn);
+          db.sessions.push({ id: uid(), student_id: sid, lesson_date: date, comment: null, video_path: null, input_seconds: 40 + Math.floor(rand() * 25), created_at: date });
+        }
+      });
       setAll(ymd(lastMonth), prevDone);
       // 이번 달 수업 기록 (오늘 이전 3~5회)
       const n = 3 + Math.floor(rand() * 3);
@@ -1975,6 +2059,68 @@ const PAGES = {
     render();
   }
 
+  // ---------- 분석 기준 ----------
+  // 드릴 이름으로 4가지 기술 영역을 나눔 (한 드릴이 두 영역에 들어갈 수 있음)
+  const CATS = [
+    ["breath", "호흡", /호흡|음파/],
+    ["kick", "발차기", /발차기/],
+    ["arm", "팔 동작", /팔/],
+    ["form", "자세·거리", /\d+(\.\d+)?\s*m|완주|출발|뜨기|적응|스트림/],
+  ];
+  const VAL = { done: 100, doing: 50, none: 0 };
+  const LABEL = { done: "완료", doing: "연습 중", none: "시작 전" };
+  const zone = (v) => (v >= 80 ? "완성" : v >= 40 ? "성장 중" : "연습 필요");
+  const lessonsIn = (key) => R.sessions.filter((x) => mKey(x.date) === key).length;
+
+  function catScores(key) {
+    const st = statusAt(key);
+    return CATS.map(([id, label, re]) => {
+      const ds = R.drills.filter((d) => re.test(d.name));
+      if (!ds.length) return { id, label, empty: true, drills: [] };
+      const v = Math.round(ds.reduce((a, d) => a + VAL[st[d.id] || "none"], 0) / ds.length);
+      return { id, label, v, drills: ds.map((d) => ({ name: d.name, s: st[d.id] || "none" })) };
+    });
+  }
+  // 성장 점수 = 진행률 60% + 이번 달 수업 횟수(8회 기준) 20% + 지난달 대비 향상(+25%p면 만점) 20%
+  function scoreOf(key) {
+    const p = progress(key);
+    const a = (Math.min(lessonsIn(key), 8) / 8) * 100;
+    const g = key > minMonth ? Math.max(0, Math.min(100, ((p - progress(shift(key, -1))) / 25) * 100)) : p;
+    return Math.round(0.6 * p + 0.2 * a + 0.2 * g);
+  }
+  const grade = (sc) => (sc >= 90 ? ["아주 잘하고 있어요", "good"] : sc >= 70 ? ["잘 성장하고 있어요", "good"] : sc >= 50 ? ["꾸준히 성장 중이에요", "done"] : ["기초를 다지는 중이에요", ""]);
+
+  // 몸 그림: 영역 점수가 높을수록 진하게
+  function bodySvg(cs) {
+    const by = Object.fromEntries(cs.map((c) => [c.id, c]));
+    const op = (id) => (by[id].empty ? 0.06 : 0.14 + (0.86 * by[id].v) / 100);
+    const part = (id, shape) => `<g><title>${by[id].label} ${by[id].empty ? "이 단계엔 없음" : by[id].v + "점 · " + zone(by[id].v)}</title>${shape.replace("/>", ` fill="var(--accent)" fill-opacity="${op(id).toFixed(2)}" stroke="var(--line)" stroke-width="1.5"/>`)}</g>`;
+    return `<svg viewBox="0 0 160 230" class="ib-body" role="img" aria-label="영역별 분석 몸 그림">
+      ${part("breath", `<circle cx="80" cy="28" r="20"/>`)}
+      ${part("arm", `<rect x="26" y="56" width="18" height="84" rx="9" transform="rotate(12 35 56)"/>`)}
+      ${part("arm", `<rect x="116" y="56" width="18" height="84" rx="9" transform="rotate(-12 125 56)"/>`)}
+      ${part("form", `<rect x="52" y="54" width="56" height="92" rx="20"/>`)}
+      ${part("kick", `<rect x="56" y="146" width="20" height="78" rx="10"/>`)}
+      ${part("kick", `<rect x="84" y="146" width="20" height="78" rx="10"/>`)}
+    </svg>`;
+  }
+
+  // 변화 추이 그래프 (진행률, 한 줄)
+  function historySvg(hist) {
+    const W = 320, H = 150, L = 30, Rr = 14, T = 16, B = 26;
+    const x = (i) => L + (hist.length === 1 ? (W - L - Rr) / 2 : (i * (W - L - Rr)) / (hist.length - 1));
+    const y = (v) => T + ((100 - v) * (H - T - B)) / 100;
+    const grid = [0, 50, 100].map((v) => `<line x1="${L}" x2="${W - Rr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" class="ib-axis">${v}</text>`).join("");
+    const pts = hist.map((h, i) => `${x(i)},${y(h.p)}`).join(" ");
+    const last = hist[hist.length - 1];
+    return `<svg viewBox="0 0 ${W} ${H}" class="ib-chart" role="img" aria-label="월별 진행률 변화">
+      ${grid}
+      ${hist.length > 1 ? `<polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>` : ""}
+      ${hist.map((h, i) => `<g><title>${mLabel(h.key)} 진행률 ${h.p}% · 수업 ${h.n}회 · 성장 점수 ${h.sc}점</title><circle cx="${x(i)}" cy="${y(h.p)}" r="${i === hist.length - 1 ? 5 : 4}" fill="${i === hist.length - 1 ? "var(--accent)" : "var(--glass-strong)"}" stroke="var(--accent)" stroke-width="2"/><circle cx="${x(i)}" cy="${y(h.p)}" r="14" fill="transparent"/></g><text x="${x(i)}" y="${H - 8}" text-anchor="middle" class="ib-axis">${mLabel(h.key)}</text>`).join("")}
+      <text x="${Math.min(x(hist.length - 1), W - Rr - 4)}" y="${y(last.p) - 10}" text-anchor="end" class="ib-val-label">${last.p}%</text>
+    </svg>`;
+  }
+
   function render() {
     const s = R.student;
     const now = progress(month);
@@ -1986,56 +2132,139 @@ const PAGES = {
     const thisVid = [...inMonth].reverse().find((x) => x.video_path);
     const prevVid = [...R.sessions].reverse().find((x) => x.video_path && x.date < month + "-01");
     const comment = [...inMonth].reverse().find((x) => x.comment);
-    const done = R.drills.filter((d) => st[d.id] === "done");
-    const doing = R.drills.filter((d) => st[d.id] === "doing");
+    const lastDate = inMonth.length ? inMonth[inMonth.length - 1].date : null;
+    const score = scoreOf(month);
+    const [gradeText, gradeChip] = grade(score);
+    const cs = catScores(month);
+    const csPrev = hasPrev ? catScores(shift(month, -1)) : null;
+    const remain = R.drills.filter((d) => st[d.id] !== "done");
+    const nextGoals = [...remain.filter((d) => st[d.id] === "doing"), ...remain.filter((d) => st[d.id] !== "doing")].slice(0, 2);
+    const hist = [];
+    for (let k = month, i = 0; i < 6 && k >= minMonth; i++, k = shift(k, -1)) hist.unshift({ key: k, p: progress(k), n: lessonsIn(k), sc: scoreOf(k) });
 
     $("#monthLabel").textContent = month.slice(0, 4) + "년 " + mLabel(month);
     $("#prevM").disabled = month <= minMonth;
     $("#nextM").disabled = month >= maxMonth;
-    document.title = `${s.name}의 ${mLabel(month)} 수영 리포트`;
+    document.title = `${s.name}의 ${mLabel(month)} 수영 성장 분석`;
 
     const vid = (v, label) => {
       if (!v) return `<div class="vbox"><div class="empty">${label} 영상이 아직 없어요</div><span class="sub">${label}</span></div>`;
-      const url = videoUrl(v.video_path);
-      const when = md(v.date);
+      const url = videoUrl(v.video_path), when = md(v.date);
       return url
         ? `<div class="vbox"><video src="${url}" controls playsinline preload="metadata"></video><span class="sub">${label} · ${when}</span></div>`
-        : `<div class="vbox"><div class="empty wave-lines" style="background-position:center">예시 영상<br>(체험 모드)</div><span class="sub">${label} · ${when}</span></div>`;
+        : `<div class="vbox"><div class="empty wave-lines" style="background-position:center">예시 영상</div><span class="sub">${label} · ${when}</span></div>`;
+    };
+    const delta = (c, i) => {
+      if (!csPrev || c.empty || csPrev[i].empty) return "";
+      const d = c.v - csPrev[i].v;
+      return d ? `<span class="ib-delta ${d > 0 ? "up" : "down"}">${d > 0 ? "▲" : "▼"}${Math.abs(d)}</span>` : `<span class="ib-delta">–</span>`;
     };
 
     let surveyed = false;
     try { surveyed = localStorage.getItem(`mg-survey-${TOKEN}-${month}`) === "1"; } catch {}
 
     $("#view").innerHTML = `
-      <div class="list" style="gap:6px;padding-top:6px">
-        <span class="eyebrow">${esc(R.class_name)} · ${esc(R.teacher_name || "")} 강사 · 이번 달 수업 기록 ${inMonth.length}회</span>
-        <h1>${esc(s.name)}의 ${mLabel(month)} 수영 리포트</h1>
-      </div>
-
-      <div class="panel">
-        <div class="row between" style="align-items:end">
-          <div><span class="sub">${esc(s.level)} 진행률</span><div class="big-progress">${now}%</div></div>
-          ${hasPrev ? `<span class="chip ${diff > 0 ? "good" : ""}">지난달보다 ${diff >= 0 ? "+" : ""}${diff}%p</span>` : ""}
+      <!-- 머리: 누구의 몇 월 분석표인지 -->
+      <section class="ib-sheet ib-head">
+        <div class="row between wrap" style="align-items:end">
+          <div><span class="eyebrow">수영 성장 분석표</span><h1>${esc(s.name)}의 ${mLabel(month)} 리포트</h1></div>
+          <button type="button" class="btn small no-print" id="printBtn">PDF로 저장</button>
         </div>
-        <div class="bar"><i style="width:${now}%"></i></div>
-        <p class="sub">${hasPrev ? `지난달 ${before}% → 이번 달 ${now}%` : "첫 달 기록이에요. 다음 달부터 변화를 비교해 드려요."}</p>
-      </div>
+        <dl class="ib-meta">
+          <div><dt>나이</dt><dd>${s.age ? s.age + "세" : "–"}</dd></div>
+          <div><dt>반</dt><dd>${esc(R.class_name)}</dd></div>
+          <div><dt>단계</dt><dd>${esc(s.level)}</dd></div>
+          <div><dt>담당</dt><dd>${esc(R.teacher_name || "")} 강사</dd></div>
+          <div><dt>최근 기록</dt><dd class="num">${lastDate ? md(lastDate) : "–"}</dd></div>
+          <div><dt>이번 달 수업</dt><dd class="num">${inMonth.length}회</dd></div>
+        </dl>
+      </section>
 
-      <div class="panel">
-        <h2>전후 영상 비교</h2>
+      <!-- 성장 점수 -->
+      <section class="ib-sheet ib-score">
+        <h2 class="ib-title">성장 점수</h2>
+        <div class="ib-score-row">
+          <div class="ib-score-num"><b class="num">${score}</b><span>/ 100점</span></div>
+          <div class="list" style="gap:6px">
+            <span class="chip ${gradeChip}" style="justify-self:start">${gradeText}</span>
+            <div class="row" style="gap:16px;flex-wrap:wrap">
+              <span><span class="sub">진행률</span> <b class="num">${now}%</b></span>
+              <span><span class="sub">지난달 대비</span> <b class="num">${hasPrev ? (diff >= 0 ? "+" : "") + diff + "%p" : "첫 달"}</b></span>
+            </div>
+          </div>
+        </div>
+        <div class="bar ib-progress"><i style="width:${now}%"></i></div>
+        <details class="sub"><summary>점수는 어떻게 계산하나요?</summary>
+          진행률(현재 단계 드릴 중 완료한 비율) 60% + 이번 달 수업 횟수(8회면 만점) 20% + 지난달보다 오른 정도(+25%p면 만점) 20%로 계산해요. 첫 달은 향상 대신 진행률을 써요.</details>
+      </section>
+
+      <!-- 기술 분석: 영역별 막대 -->
+      <section class="ib-sheet">
+        <h2 class="ib-title">기술 분석 <span class="sub">${esc(s.level)} 드릴 기준</span></h2>
+        <div class="ib-bars">
+          <div class="ib-row ib-scale" aria-hidden="true"><span></span><div class="ib-zones"><span>연습 필요</span><span>성장 중</span><span>완성</span></div><span></span></div>
+          ${cs.map((c, i) => c.empty
+            ? `<div class="ib-row is-empty"><div class="ib-label"><b>${c.label}</b></div><div class="ib-track"><div class="ib-zones"><span></span><span></span><span></span></div></div><span class="sub ib-val">해당 없음</span></div>`
+            : `<div class="ib-row" title="${c.label} ${c.v}점 · ${zone(c.v)}">
+                <div class="ib-label"><b>${c.label}</b><span class="sub">드릴 ${c.drills.length}개</span></div>
+                <div class="ib-track"><div class="ib-zones"><span></span><span></span><span></span></div><i style="width:${Math.max(c.v, 3)}%"></i></div>
+                <span class="ib-val"><b class="num">${c.v}</b>${delta(c, i)}</span>
+              </div>`).join("")}
+        </div>
+        <p class="sub">드릴마다 완료 100 · 연습 중 50 · 시작 전 0으로 매겨 영역별 평균을 냈어요.${csPrev ? " ▲▼는 지난달과 비교한 변화예요." : ""}</p>
+      </section>
+
+      <!-- 영역별 분석: 몸 그림 -->
+      <section class="ib-sheet">
+        <h2 class="ib-title">영역별 분석</h2>
+        <div class="ib-body-wrap">
+          ${bodySvg(cs)}
+          <ul class="ib-legend">
+            ${cs.map((c) => `<li><span class="ib-dot" style="opacity:${c.empty ? 0.15 : 0.25 + (0.75 * c.v) / 100}"></span><b>${c.label}</b><span class="sub part">${{ breath: "머리", arm: "팔", form: "몸통", kick: "다리" }[c.id]}</span><span class="ib-legend-v">${c.empty ? `<span class="sub">해당 없음</span>` : `<b class="num">${c.v}</b> <span class="chip ${c.v >= 80 ? "good" : c.v >= 40 ? "done" : ""}">${zone(c.v)}</span>`}</span></li>`).join("")}
+          </ul>
+        </div>
+        <p class="sub">색이 진할수록 그 영역을 잘 해내고 있다는 뜻이에요.</p>
+      </section>
+
+      <!-- 드릴 상세 -->
+      <section class="ib-sheet">
+        <h2 class="ib-title">드릴 상세</h2>
+        <ul class="ib-drills">
+          ${R.drills.map((d) => { const v = st[d.id] || "none"; return `<li><span>${esc(d.name)}</span><span class="chip ${v === "done" ? "done" : ""}">${LABEL[v]}</span></li>`; }).join("")}
+        </ul>
+      </section>
+
+      <!-- 다음 목표 -->
+      <section class="ib-sheet ib-goal">
+        <h2 class="ib-title">다음 목표</h2>
+        ${remain.length
+          ? `<p>${nextGoals.map((d) => `<b>${esc(d.name)}</b>`).join(", ")} 완성하기</p><p class="sub">${esc(s.level)} 완성까지 남은 드릴 <b class="num">${remain.length}</b>개</p>`
+          : `<p><b>${esc(s.level)}의 모든 드릴을 완성했어요! 🎉</b></p><p class="sub">강사님과 다음 단계를 이야기해 보세요.</p>`}
+      </section>
+
+      <!-- 변화 추이 -->
+      <section class="ib-sheet">
+        <h2 class="ib-title">변화 추이 <span class="sub">최근 ${hist.length}개월</span></h2>
+        ${historySvg(hist)}
+        <div class="table-wrap"><table class="ib-hist">
+          <thead><tr><th></th>${hist.map((h) => `<th class="num">${mLabel(h.key)}</th>`).join("")}</tr></thead>
+          <tbody>
+            <tr><th>진행률</th>${hist.map((h) => `<td class="num">${h.p}%</td>`).join("")}</tr>
+            <tr><th>수업 횟수</th>${hist.map((h) => `<td class="num">${h.n}회</td>`).join("")}</tr>
+            <tr><th>성장 점수</th>${hist.map((h) => `<td class="num"><b>${h.sc}</b></td>`).join("")}</tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <!-- 전후 영상 -->
+      <section class="ib-sheet">
+        <h2 class="ib-title">전후 영상 비교</h2>
         <div class="split">${vid(prevVid, "이전")}${vid(thisVid, "이번 달")}</div>
-      </div>
+      </section>
 
-      <div class="panel">
-        <h2>드릴</h2>
-        <span class="sub">지금까지 완료</span>
-        <div class="chips">${done.map((d) => `<span class="chip done">${esc(d.name)}</span>`).join("") || `<span class="sub">아직 없어요</span>`}</div>
-        ${doing.length ? `<span class="sub">연습 중</span><div class="chips">${doing.map((d) => `<span class="chip">${esc(d.name)}</span>`).join("")}</div>` : ""}
-      </div>
+      ${comment ? `<section class="ib-sheet"><h2 class="ib-title">강사 한마디</h2><p>${esc(comment.comment)}</p><span class="sub">${md(comment.date)} 수업</span></section>` : ""}
 
-      ${comment ? `<div class="panel"><h2>강사 한마디</h2><p>${esc(comment.comment)}</p><span class="sub">${md(comment.date)} 수업</span></div>` : ""}
-
-      <div class="panel" id="survey">
+      <section class="ib-sheet no-print" id="survey">
         ${surveyed ? `<b>응답해 주셔서 감사합니다.</b>`
           : `<b>이전(전화·월 1회 영상)보다 아이의 성과가 잘 보이나요?</b>
              <div class="row">
@@ -2043,7 +2272,10 @@ const PAGES = {
                <button class="btn small" style="flex:1" data-a="same">비슷해요</button>
                <button class="btn small" style="flex:1" data-a="no">아니요</button>
              </div>`}
-      </div>`;
+      </section>
+      <p class="sub" style="text-align:center">물결 · 수영 성장 기록 리포트 · ${esc(R.class_name)}</p>`;
+
+    $("#printBtn").addEventListener("click", () => window.print());
   }
 
   document.addEventListener("click", async (e) => {
