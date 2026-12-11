@@ -646,9 +646,177 @@ details summary { cursor: pointer; }
   .solo.report { max-width: 920px; }
   .solo.report #view { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
   .solo.report #view > .ib-head, .solo.report #view > #survey, .solo.report #view > p { grid-column: 1 / -1; }
+  .solo.report #detail > .ib-head { grid-column: 1 / -1; }
   .solo.report .ib-meta { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
 .page-head #backSlot { flex-wrap: wrap; }
+/* ---------- 쉬운 UI: 강사 홈 ---------- */
+.hero { border-radius: 22px; padding: 24px 26px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
+  background: linear-gradient(135deg, #4a5db3, #6b7fd6); color: #fff; box-shadow: 0 24px 48px -28px rgba(55,65,130,.8); }
+.hero .tag { font-size: 13px; font-weight: 600; background: rgba(255,255,255,.2); padding: 4px 10px; border-radius: 99px; justify-self: start; }
+.hero h2 { margin: 0; font-size: 28px; color: #fff; }
+.hero p { margin: 0; color: rgba(255,255,255,.88); }
+.hero .go { background: #fff; color: #2f3c86; font-size: 17px; font-weight: 700; padding: 15px 26px; border-radius: 16px; text-decoration: none; display: inline-flex; gap: 8px; align-items: center; min-height: 54px; box-sizing: border-box; border: 0; cursor: pointer; white-space: nowrap; }
+.hero.done { background: linear-gradient(135deg, #2f7d6d, #3f9a87); }
+:root[data-theme="dark"] .hero, :root[data-theme="dark"] .hero.done { color: #fff; }
+.todo { display: grid; gap: 10px; }
+.todo-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--glass-strong); border: 1px solid var(--line); }
+.todo-item.hot { background: var(--warn-soft); border-color: transparent; }
+.todo-item .ic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); flex: none; }
+.todo-item.hot .ic { background: rgba(255,255,255,.6); color: var(--warn); }
+.todo-item .tx { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.todo-item .tx .sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.todo-item .btn { white-space: nowrap; }
+details.ops > summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 700; font-size: 16px; }
+details.ops > summary::-webkit-details-marker { display: none; }
+details.ops > summary::after { content: "펼치기 ▾"; font-size: 13px; font-weight: 500; color: var(--muted); }
+details.ops[open] > summary::after { content: "접기 ▴"; }
+details.ops[open] > summary { margin-bottom: 14px; }
+details.ops .grid-2 { margin-top: 14px; }
+/* ---------- 쉬운 UI: 기록 화면 ---------- */
+.rec-bar { height: 6px; border-radius: 99px; background: var(--track); overflow: hidden; }
+.rec-bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .3s; }
+.tri3 { display: flex; gap: 6px; }
+.tri3 button { width: 54px; height: 50px; border-radius: 14px; border: 1px solid var(--line); background: var(--glass-strong); color: var(--muted);
+  font: inherit; font-size: 11.5px; line-height: 1.1; display: grid; place-items: center; gap: 0; cursor: pointer; padding: 4px 0; }
+.tri3 button b { font-size: 18px; line-height: 1; }
+.tri3 button.on[data-v="done"] { background: var(--good); border-color: var(--good); color: #fff; }
+.tri3 button.on[data-v="doing"] { background: #d9822b; border-color: #d9822b; color: #fff; }
+.tri3 button.on[data-v="none"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.drill .up { display: block; font-size: 12px; font-weight: 600; color: var(--good); }
+.quick-notes { display: flex; flex-wrap: wrap; gap: 6px; }
+.quick-notes button { border: 1px solid var(--line); background: var(--accent-soft); color: var(--accent); border-radius: 99px; padding: 7px 11px; font: inherit; font-size: 13px; cursor: pointer; min-height: 36px; }
+/* ---------- 쉬운 UI: 보내기 화면 ---------- */
+.send-done { text-align: center; display: grid; justify-items: center; gap: 6px; padding: 8px 0 4px; }
+.send-done .ok { width: 56px; height: 56px; border-radius: 50%; background: var(--good); display: grid; place-items: center; color: #fff; }
+.send-list { display: grid; }
+.send-row { display: flex; align-items: center; gap: 12px; padding: 12px 2px; border-top: 1px solid var(--line); }
+.send-row:first-child { border-top: 0; }
+.send-row input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--accent); flex: none; }
+.send-row .tx { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.send-row .up { color: var(--good); font-size: 13px; font-weight: 600; }
+.send-row .btn { white-space: nowrap; }
+.send-row.sent .tx b::after { content: " · 보냄"; color: var(--good); font-weight: 600; font-size: 12.5px; }
+/* ---------- 쉬운 UI: 학부모 리포트 요약 ---------- */
+.sum-head h1 { font-family: var(--display); font-size: 26px; line-height: 1.35; margin: 4px 0 6px; }
+.sum-bars { display: grid; gap: 12px; }
+.sum-bar { display: grid; grid-template-columns: 72px minmax(0, 1fr) 76px; align-items: center; gap: 10px; }
+.sum-bar .track { height: 10px; border-radius: 99px; background: var(--track); overflow: hidden; }
+.sum-bar .track i { display: block; height: 100%; border-radius: 99px; }
+.sum-bar .z { text-align: right; font-size: 13px; font-weight: 700; }
+.z-good { color: var(--good); } .z-mid { color: var(--accent); } .z-low { color: var(--warn); }
+.bg-good { background: var(--good); } .bg-mid { background: var(--accent); } .bg-low { background: var(--warn); }
+.detail-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 50px; padding: 12px 16px; border-radius: 14px;
+  border: 1px solid var(--line); background: var(--glass-strong); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+#detail { display: contents; }
+/* ---------- 수업 캘린더 ---------- */
+.seg { display: inline-flex; gap: 2px; background: var(--glass-strong); border: 1px solid var(--line); border-radius: 12px; padding: 3px; }
+.seg button { border: 0; background: none; font: inherit; font-weight: 600; color: var(--muted); padding: 7px 13px; border-radius: 9px; cursor: pointer; min-height: 38px; }
+.seg button.on { background: var(--accent); color: var(--accent-ink); }
+.cal-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12.5px; color: var(--muted); }
+.cal-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.cal-layout { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; min-width: 0; }
+.page-head, .cal-legend { min-width: 0; }
+.cal-main { flex: 999 1 600px; min-width: 0; overflow-x: auto; }
+.cal-side { flex: 1 1 280px; display: grid; gap: 16px; min-width: 0; }
+.wk { min-width: 660px; display: grid; grid-template-columns: 52px repeat(7, minmax(0, 1fr)); }
+.wk-h { text-align: center; padding: 6px 0 8px; border: 0; background: none; font: inherit; cursor: pointer; border-radius: 12px; color: var(--ink); }
+.wk-h b { display: block; font-size: 19px; }
+.wk-h span { font-size: 12.5px; color: var(--muted); }
+.wk-h.today { background: var(--accent-soft); color: var(--accent); }
+.wk-h.today span { color: var(--accent); }
+.wk-h.sel { box-shadow: inset 0 0 0 2px var(--accent); }
+.wk-t { font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 4px; }
+.wk-c { border-top: 1px solid var(--line); padding: 3px; min-height: 70px; display: grid; gap: 4px; align-content: start; }
+.wk-c.today { background: rgba(110, 135, 230, 0.06); }
+.ev { display: grid; gap: 1px; text-align: left; width: 100%; border-radius: 10px; padding: 6px 8px; font: inherit; font-size: 12px; cursor: pointer; border: 1px solid transparent; text-decoration: none; }
+.ev b { font-size: 13px; }
+.ev-done { background: var(--good-soft); color: var(--good); border-color: rgba(47,125,109,.25); }
+.ev-part, .ev-miss { background: var(--warn-soft); color: var(--warn); border-color: rgba(181,86,42,.25); }
+.ev-today { background: #4a5db3; color: #fff; box-shadow: 0 10px 20px -14px rgba(55,65,130,.9); }
+.ev-future, .ev-empty { background: var(--glass-strong); color: var(--ink); border-color: var(--line); }
+.ev-off { background: repeating-linear-gradient(135deg, var(--track) 0 6px, transparent 6px 12px); color: var(--muted); border: 1px dashed var(--line); }
+.ev-off b { text-decoration: line-through; }
+.ev-extra { background: rgba(122, 91, 196, 0.13); color: #6a4cb8; border-color: rgba(122, 91, 196, 0.3); }
+.ev-etc { background: rgba(212, 162, 10, 0.14); color: #8a6500; border-color: rgba(212, 162, 10, 0.35); }
+:root[data-theme="dark"] .ev-extra { color: #c7b4ff; } :root[data-theme="dark"] .ev-etc { color: #f1d27a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ev-extra { color: #c7b4ff; } :root:not([data-theme="light"]) .ev-etc { color: #f1d27a; } }
+.mo { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.mo-h { text-align: center; font-size: 12.5px; font-weight: 600; color: var(--muted); padding: 4px 0; }
+.mcell { min-height: 104px; min-width: 0; border-radius: 12px; border: 1px solid var(--line); background: var(--glass-strong); padding: 5px; display: flex; flex-direction: column; gap: 3px; align-items: stretch; text-align: left; font: inherit; color: var(--ink); cursor: pointer; }
+.mcell.out { opacity: .45; }
+.mcell.sel { box-shadow: inset 0 0 0 2px var(--accent); }
+.mcell .d { font-size: 13.5px; font-weight: 700; width: 24px; height: 24px; border-radius: 50%; display: inline-grid; place-items: center; }
+.mcell.today .d { background: var(--accent); color: var(--accent-ink); }
+.mcell .sun { color: var(--warn); }
+.mcell .chips { display: grid; gap: 3px; }
+.mcell .chip2 { display: block; border-radius: 6px; padding: 2px 5px; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border: 1px solid transparent; }
+.mcell .more { font-size: 11px; color: var(--muted); }
+.day-item { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; }
+.day-item .t { width: 44px; font-weight: 700; font-size: 13.5px; flex: none; }
+.day-item .tx { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.day-item .btn { white-space: nowrap; }
+#evForm .row { flex-wrap: wrap; }
+#evForm .row label { min-width: 130px; }
+#evForm input:not([type=checkbox]), #evForm select { min-width: 0; width: 100%; box-sizing: border-box; }
+@media (max-width: 760px) {
+  .mcell { min-height: 54px; padding: 4px 2px; align-items: center; }
+  .mcell .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; }
+  .mcell .chip2 { font-size: 0; width: 7px; height: 7px; padding: 0; border-radius: 50%; }
+  .mcell .chip2.ev-future, .mcell .chip2.ev-empty { background: var(--accent); }
+  .mcell .chip2.ev-done { background: var(--good); } .mcell .chip2.ev-miss, .mcell .chip2.ev-part { background: var(--warn); }
+  .mcell .chip2.ev-extra { background: #7a5bc4; } .mcell .chip2.ev-etc { background: #d4a20a; } .mcell .chip2.ev-off { background: var(--muted); opacity: .5; }
+  .mcell .more { display: none; }
+  .mo { gap: 2px; }
+  .wk { min-width: 560px; grid-template-columns: 40px repeat(7, minmax(0, 1fr)); }
+  .ev { padding: 5px 6px; font-size: 11px; }
+  .ev b { font-size: 12px; }
+}
+/* ---------- 스탬프판 · 수료증 ---------- */
+.stamps { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 12px 8px; }
+.stamp { display: grid; justify-items: center; gap: 5px; text-align: center; }
+.stamp .c { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; align-content: center; gap: 1px; font-size: 10.5px; font-weight: 700; }
+.stamp.on .c { border: 3px solid var(--accent); color: var(--accent); background: var(--accent-soft); }
+.stamp.new .c { border-color: #d9822b; color: #c26a18; background: rgba(232,145,58,.12); box-shadow: 0 0 0 5px rgba(232,145,58,.15); }
+.stamp.off .c { border: 2px dashed var(--line); color: var(--muted); font-size: 18px; }
+.stamp .n { font-size: 11.5px; line-height: 1.3; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.stamp.new .n { color: #c26a18; font-weight: 700; }
+.cert-shelf { display: flex; flex-wrap: wrap; gap: 8px; }
+.cert-tile { flex: 1 1 140px; text-align: left; border-radius: 12px; border: 1px solid #e3c98f; background: #fffaf0; padding: 10px 12px; display: grid; gap: 1px; font: inherit; color: #232842; cursor: pointer; }
+.cert-tile small { font-size: 10.5px; letter-spacing: 2px; color: #9a7a35; font-weight: 700; }
+.cert-tile.next { border: 2px dashed var(--line); background: none; color: var(--muted); cursor: default; }
+.celebrate { border-radius: var(--radius); padding: 18px; background: linear-gradient(135deg, #2f3c86, #4a5db3); color: #fff; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.celebrate b { font-size: 17px; } .celebrate p { margin: 2px 0 0; color: #dfe5ff; font-size: 14px; }
+.celebrate .btn { background: #fff; color: #2f3c86; border: 0; }
+.cert-wrap { position: fixed; inset: 0; z-index: 80; background: rgba(15, 18, 40, .72); display: grid; align-items: safe center; justify-items: center; padding: 16px; overflow: auto; }
+.cert-wrap.party-wrap { background: radial-gradient(520px 420px at 50% 15%, #6b7fd6, transparent), linear-gradient(180deg, #2f3c86, #1d2556); padding: 28px 18px; }
+.cert-box { display: grid; gap: 12px; width: min(860px, 100%); }
+.cert-box .row { justify-content: center; }
+.cert { background: #fffaf0; color: #232842; padding: 14px; border-radius: 8px; aspect-ratio: 297 / 210; box-sizing: border-box; container-type: inline-size; }
+.cert-in { height: 100%; box-sizing: border-box; border: 3px double #c9a24a; border-radius: 6px; padding: 4.5cqw 6cqw 3cqw; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; }
+.cert-in .en { font-size: 1.5cqw; letter-spacing: .7cqw; color: #9a7a35; font-weight: 700; }
+.cert-in h2 { margin: 1cqw 0 0; font-family: var(--display); font-size: 6.2cqw; letter-spacing: 2cqw; padding-left: 2cqw; color: #232842; }
+.cert-in .lv { margin-top: 2cqw; font-size: 1.9cqw; color: #5d6385; }
+.cert-in .nm { font-family: var(--display); font-size: 4.8cqw; font-weight: 700; border-bottom: 2px solid #c9a24a; padding: 0 3cqw .6cqw; }
+.cert-in p { margin: 2cqw 0 0; font-family: var(--display); font-size: 2cqw; line-height: 1.75; }
+.cert-in .drs { margin-top: 1.6cqw; display: flex; flex-wrap: wrap; justify-content: center; gap: .7cqw; max-width: 75cqw; }
+.cert-in .drs span { font-size: 1.4cqw; padding: .3cqw 1cqw; border-radius: 99px; background: #eef1ff; color: #32418a; }
+.cert-in .ft { margin-top: auto; width: 100%; display: flex; justify-content: space-between; align-items: flex-end; font-size: 1.7cqw; line-height: 1.6; text-align: left; }
+.cert-in .seal { width: 8.5cqw; height: 8.5cqw; border-radius: 50%; border: 3px solid #c0392b; color: #c0392b; display: grid; place-items: center; align-content: center; transform: rotate(-12deg); font-weight: 700; font-size: 1.5cqw; line-height: 1.2; }
+.cert-in .brand2 { position: absolute; bottom: .8cqw; left: 0; right: 0; text-align: center; font-size: 1.3cqw; color: #9a8a65; }
+.party { text-align: center; color: #fff; display: grid; gap: 10px; justify-items: center; width: min(420px, 100%); }
+
+.party > h2 { font-family: var(--display); font-size: 26px; line-height: 1.35; margin: 0; color: #fff; }
+.party .mini { width: 100%; transform: rotate(-2deg); box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); }
+@media print {
+  body.print-cert > *:not(.cert-wrap) { display: none !important; }
+  body.print-cert .cert-wrap { position: static; background: none; padding: 0; display: block; }
+  body.print-cert .cert-box > :not(.cert) { display: none !important; }
+  body.print-cert .cert { width: 100%; border-radius: 0; }
+}
+@media (min-width: 900px) { .solo.report #view > #stamps, .solo.report #view > .celebrate { grid-column: 1 / -1; } }
+@media print { #detail[hidden] { display: contents !important; } .detail-toggle { display: none; } }
+@media (min-width: 900px) { .solo.report #view > #sum, .solo.report #view > .detail-toggle { grid-column: 1 / -1; } }
 .page-head .btn { white-space: nowrap; }
 
   </style>
@@ -722,17 +890,21 @@ details summary { cursor: pointer; }
         <span class="eyebrow" id="today"></span>
         <h1 id="hello">대시보드</h1>
       </div>
-      <div class="row" id="backSlot"><a class="btn primary" id="quick" href="#today">오늘 수업 기록하기</a></div>
+      <div class="row" id="backSlot"><a class="btn primary" id="quick" href="#today" hidden>오늘 수업 기록하기</a></div>
     </header>
 
-    <section class="kpis" id="kpis" aria-label="주요 지표"></section>
+    <!-- 다음 수업: 가장 먼저 할 일 하나를 크게 -->
+    <section class="hero" id="hero" aria-label="다음 수업"><p>불러오는 중...</p></section>
 
     <section class="grid-2">
+      <div class="panel" id="todoPanel">
+        <div class="panel-head"><h2>할 일 <span class="num" id="todoCount" style="color:var(--warn)"></span></h2><span class="sub">눌러서 바로 처리해요</span></div>
+        <div class="todo" id="todo"></div>
+      </div>
       <div class="panel" id="todayPanel">
-        <div class="panel-head" id="today-anchor"><h2>오늘 수업</h2><span class="sub" id="todaySub"></span></div>
+        <div class="panel-head" id="today-anchor"><h2>반별 기록</h2><span class="sub" id="todaySub"></span><a class="btn small" href="?p=calendar">캘린더</a></div>
         <div class="class-grid" id="classes"><p class="sub">불러오는 중...</p></div>
       </div>
-      <div class="panel" id="criteria"></div>
     </section>
 
     <section class="grid-wide">
@@ -745,6 +917,16 @@ details summary { cursor: pointer; }
         <div class="feed" id="feed"></div>
       </div>
     </section>
+
+    <!-- 운영 지표는 접어 두기 (필요할 때만 펼쳐 보기) -->
+    <details class="panel ops" id="ops">
+      <summary>운영 지표 · MVP 성공 기준</summary>
+      <section class="kpis" id="kpis" aria-label="주요 지표"></section>
+      <div class="grid-2"><div class="panel" id="criteria" style="box-shadow:none"></div><div class="panel" id="opsNote" style="box-shadow:none">
+        <div class="panel-head"><h2>지표 보는 법</h2></div>
+        <p class="sub">학부모 체감도는 리포트 맨 아래 설문 응답으로, 입력 시간은 기록 화면에서 자동으로 재요. 시범 운영 4주 동안 목표선(체감도 70%, 전화 시간 50% 감소)을 넘는지 확인해요.</p>
+      </div></div>
+    </details>
 
     <section class="panel" id="manage">
       <div class="panel-head"><h2>반·회원 관리</h2><span class="sub">회원을 추가하면 리포트 링크가 자동으로 만들어져요</span></div>
@@ -808,8 +990,78 @@ details summary { cursor: pointer; }
       <div class="title"><span class="eyebrow" id="clsLabel">수업 기록</span><h1 id="title">드릴 체크</h1></div>
       <div class="row"><span class="sub num" id="counter"></span><a class="btn small" href="?p=teacher">대시보드</a></div>
     </header>
+    <div class="rec-bar" aria-hidden="true"><i id="recBar" style="width:0"></i></div>
     <div class="roster" id="roster" aria-label="회원 목록"></div>
     <div id="view" class="grid-2"><p class="sub">불러오는 중...</p></div>
+  </main>
+</div>
+</template>
+<template id="page-calendar">
+<!-- 수업 캘린더: 주간·월간 보기, 휴강·보강 관리 -->
+<div class="shell">
+  <aside class="side" id="side"></aside>
+  <main class="main">
+    <header class="page-head panel-wave wave-lines">
+      <div class="title"><span class="eyebrow" id="calRange"></span><h1>수업 캘린더</h1></div>
+      <div class="row wrap" id="backSlot">
+        <div class="seg"><button type="button" id="calPrev" aria-label="이전">‹</button><button type="button" id="calToday">오늘</button><button type="button" id="calNext" aria-label="다음">›</button></div>
+        <div class="seg" role="group" aria-label="보기 방식"><button type="button" data-view="week">주</button><button type="button" data-view="month">월</button></div>
+      </div>
+    </header>
+    <div class="cal-legend" aria-label="색 안내">
+      <span><i style="background:var(--good)"></i>기록 완료</span><span><i style="background:var(--warn)"></i>기록 안 함</span>
+      <span><i style="background:#4a5db3"></i>오늘 수업</span><span><i style="background:#7a5bc4"></i>보강</span>
+      <span><i style="background:#d4a20a"></i>대회·행사</span><span><i style="background:var(--muted);opacity:.5"></i>휴강</span>
+    </div>
+    <section class="cal-layout">
+      <div class="panel cal-main" id="calMain"><p class="sub">불러오는 중...</p></div>
+      <div class="cal-side">
+        <div class="panel" id="calDay"></div>
+        <form class="panel" id="evForm" novalidate>
+          <div class="panel-head"><h2>그날만의 일정 추가</h2><span class="sub">매주 수업은 반 설정으로 자동 표시돼요</span></div>
+          <div class="pick" id="evKind" role="group" aria-label="일정 종류">
+            <button type="button" data-kind="off" class="on" aria-pressed="true">휴강</button>
+            <button type="button" data-kind="extra" aria-pressed="false">보강</button>
+            <button type="button" data-kind="etc" aria-pressed="false">대회·행사</button>
+          </div>
+          <label>반<select id="evClass"></select></label>
+          <div class="row">
+            <label style="flex:1">날짜<input id="evDate" type="date" required></label>
+            <label style="flex:1">시간<input id="evTime" type="time" step="1800"></label>
+          </div>
+          <label>메모 (선택)<input id="evTitle" maxlength="40" placeholder="예: 수영장 점검"></label>
+          <label class="check"><input type="checkbox" id="evNotice" checked> 학부모 안내 문구도 만들어 복사하기</label>
+          <button class="btn primary block" id="evSave">일정 추가</button>
+          <p class="sub" id="evMsg" role="status" style="white-space:pre-line"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+</template>
+<template id="page-send">
+<!-- S5-2 기록 끝 → 학부모에게 한 번에 보내기 -->
+<div class="shell">
+  <aside class="side" id="side"></aside>
+  <main class="main" style="max-width:760px">
+    <header class="page-head panel-wave wave-lines">
+      <div class="row" id="backSlot"></div>
+      <div class="title"><span class="eyebrow" id="sendEyebrow">리포트 보내기</span><h1>학부모에게 보내기</h1></div>
+    </header>
+    <section class="panel send-done" id="sendDone"><p class="sub">불러오는 중...</p></section>
+    <section class="panel">
+      <div class="panel-head"><h2>보낼 리포트</h2><button type="button" class="btn small" id="sendAll">모두 선택</button></div>
+      <div class="send-list" id="sendList"></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>함께 보낼 안내 문구</h2><span class="sub">{이름} 자리에 아이 이름이 들어가요</span></div>
+      <textarea id="sendMsg" rows="3"></textarea>
+    </section>
+    <div class="list" style="gap:8px">
+      <button type="button" class="btn primary block" id="sendCopy">선택한 리포트 링크 한 번에 복사</button>
+      <a class="btn block" href="?p=teacher">나중에 보내기</a>
+      <p class="sub" id="sendState" role="status" style="text-align:center"></p>
+    </div>
   </main>
 </div>
 </template>
@@ -933,7 +1185,7 @@ details summary { cursor: pointer; }
 // (브라우저 탭을 닫으면 예시 데이터는 처음 상태로 돌아갑니다)
 // =========================================================
 window.MulgyeolDemo = (function () {
-  const KEY = "mg-demo-db-v5";
+  const KEY = "mg-demo-db-v6";
   const pad = (n) => String(n).padStart(2, "0");
   const ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
@@ -962,7 +1214,7 @@ window.MulgyeolDemo = (function () {
     const T = ymd(today);
     const monthStart = new Date(today.getFullYear(), today.getMonth(), 1);
     const lastMonth = addDays(monthStart, -18);
-    const db = { teachers: [], drills: [], classes: [], students: [], sessions: [], records: [], surveys: [], call_logs: [] };
+    const db = { teachers: [], drills: [], classes: [], students: [], sessions: [], records: [], surveys: [], call_logs: [], class_events: [] };
     const me = "demo-teacher";
     db.teachers.push({ id: me, name: "게스트" });
     let id = 1;
@@ -978,7 +1230,7 @@ window.MulgyeolDemo = (function () {
     // [이름, 나이, 단계, 반, 지난달 완료 수, 이번 달 완료 수, 오늘 기록 여부]
     const kids = [
       ["박서윤", 7, "자유형 1단계", "c1", 1, 2, true],
-      ["이도윤", 8, "자유형 1단계", "c1", 2, 3, true],
+      ["이도윤", 8, "자유형 1단계", "c1", 2, 4, true],
       ["최하린", 7, "배영 1단계", "c1", 0, 1, true],
       ["김하늘", 9, "자유형 2단계", "c2", 2, 3, true],
       ["정바다", 10, "자유형 2단계", "c2", 1, 3, true],
@@ -991,6 +1243,10 @@ window.MulgyeolDemo = (function () {
       const sid = "s" + (k + 1);
       db.students.push({ id: sid, class_id, name, age, level, report_token: "demo-" + sid, created_at: "2026-09-01" });
       const drills = db.drills.filter((d) => d.level === level);
+      // 이전 단계는 모두 완성한 상태 (수료증 예시)
+      const myOrder = (db.drills.find((d) => d.level === level) || {}).level_order || 1;
+      db.drills.filter((d) => d.level_order < myOrder).forEach((d) =>
+        db.records.push({ student_id: sid, drill_id: d.id, lesson_date: ymd(addDays(monthStart, -130 + d.level_order * 14 + d.sort * 2)), status: "done" }));
       const setAll = (date, done) => drills.forEach((d, i) =>
         db.records.push({ student_id: sid, drill_id: d.id, lesson_date: date, status: i < done ? "done" : i === done ? "doing" : "none" }));
       // 두세 달 전 기록 (변화 추이용)
@@ -1024,6 +1280,13 @@ window.MulgyeolDemo = (function () {
     const mon = (d) => { const x = new Date(d); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return ymd(x); };
     [[-28, 50], [-21, 45], [-14, 30], [-7, 25]].forEach(([off, m], i) =>
       db.call_logs.push({ id: i + 1, teacher_id: me, week_start: mon(addDays(today, off)), minutes_per_day: m }));
+    // 수업 캘린더 예시: 이번 주 수요일 초급반 휴강 · 토요일 보강 · 다음 주 대회 · 성탄절 휴강
+    const wkMon = addDays(today, -((today.getDay() + 6) % 7));
+    db.class_events.push(
+      { id: uid(), teacher_id: me, class_id: "c1", event_date: ymd(addDays(wkMon, 2)), kind: "off", start_time: null, title: "수영장 점검" },
+      { id: uid(), teacher_id: me, class_id: "c1", event_date: ymd(addDays(wkMon, 5)), kind: "extra", start_time: "15:00", title: "휴강 보강" },
+      { id: uid(), teacher_id: me, class_id: null, event_date: ymd(addDays(wkMon, 12)), kind: "etc", start_time: "10:00", title: "구청장배 대회" },
+      { id: uid(), teacher_id: me, class_id: null, event_date: `${today.getFullYear()}-12-25`, kind: "off", start_time: null, title: "성탄절 휴무" });
     return db;
   }
 
@@ -1088,6 +1351,7 @@ window.MulgyeolDemo = (function () {
           const cids = gone.map((g) => g.id);
           gone.push(...DB.students.filter((s) => cids.includes(s.class_id)));
           DB.students = DB.students.filter((s) => !cids.includes(s.class_id));
+          DB.class_events = (DB.class_events || []).filter((e) => !cids.includes(e.class_id));
         }
         if (table === "students" || table === "classes") {
           const ids = gone.map((g) => g.id);
@@ -1120,6 +1384,8 @@ window.MulgyeolDemo = (function () {
           return Promise.resolve({ error: null, data: {
             student: { name: s.name, age: s.age, level: s.level }, class_name: c.name, teacher_name: t?.name,
             drills: DB.drills.filter((d) => d.level === s.level).sort((a, b) => a.sort - b.sort).map((d) => ({ id: d.id, name: d.name })),
+            all_drills: (() => { const o = (DB.drills.find((d) => d.level === s.level) || {}).level_order || 0;
+              return DB.drills.filter((d) => d.level_order <= o).sort((a, b) => a.level_order - b.level_order || a.sort - b.sort).map((d) => ({ id: d.id, name: d.name, level: d.level, level_order: d.level_order })); })(),
             records: DB.records.filter((r) => r.student_id === s.id).map((r) => ({ drill_id: r.drill_id, date: r.lesson_date, status: r.status })).sort(sortD),
             sessions: DB.sessions.filter((x) => x.student_id === s.id).map((x) => ({ date: x.lesson_date, comment: x.comment, video_path: x.video_path })).sort(sortD),
           } });
@@ -1193,6 +1459,10 @@ function koDate(d = new Date()) {
 }
 
 const md = (date) => Number(date.slice(5, 7)) + "/" + Number(date.slice(8, 10));
+// "2026-12-11" → Date (그 날 0시, 이 기기 시간대)
+function dateOf(str) { const [y, m, d] = String(str).split("-").map(Number); return new Date(y, (m || 1) - 1, d || 1); }
+// 받침 있으면 a, 없으면 b (예: 단계를 / 반을)
+function josa(word, a, b) { const c = String(word).trim().slice(-1).charCodeAt(0); return c >= 0xac00 && c <= 0xd7a3 && (c - 0xac00) % 28 ? a : b; }
 
 function toast(msg) {
   let t = $("#toast");
@@ -1259,13 +1529,14 @@ const ICON = {
   home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="9" rx="2"/><rect x="13.5" y="3" width="7.5" height="5.5" rx="2"/><rect x="13.5" y="11.5" width="7.5" height="9.5" rx="2"/><rect x="3" y="15" width="7.5" height="6" rx="2"/></svg>',
   wave: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 8c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0"/><path d="M2 13c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0"/><path d="M2 18c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0"/></svg>',
   users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c1.8.6 3 2.3 3.5 5.2"/></svg>',
+  cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M7.5 13.5h2M11 13.5h2M14.5 13.5h2M7.5 17h2M11 17h2"/></svg>',
   gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>',
 };
 
 function renderSide(active, teacherName) {
   const items = [
     ["home", "?p=teacher", "대시보드", ICON.home, "홈"],
-    ["record", "?p=teacher#today", "오늘 수업 기록", ICON.wave, "기록"],
+    ["record", "?p=calendar", "수업 캘린더", ICON.cal, "일정"],
     ["students", "?p=teacher#students", "회원 현황", ICON.users, "회원"],
     ["manage", "?p=teacher#manage", "반·회원 관리", ICON.gear, "관리"],
   ];
@@ -1496,7 +1767,7 @@ const PAGES = {
 
   async function load() {
     const user = await requireTeacher();
-    const [me, cls, drl, rec, ses, srv, calls] = await Promise.all([
+    const [me, cls, drl, rec, ses, srv, calls, evs] = await Promise.all([
       sb.from("teachers").select("name").eq("id", user.id).maybeSingle(),
       sb.from("classes").select("id,name,schedule,created_at,students(id,name,age,level,report_token)").order("created_at"),
       sb.from("drills").select("id,level,level_order,sort").order("level_order"),
@@ -1504,6 +1775,7 @@ const PAGES = {
       sb.from("sessions").select("student_id,lesson_date,comment,input_seconds").order("lesson_date"),
       sb.from("surveys").select("answer,created_at"),
       sb.from("call_logs").select("week_start,minutes_per_day").order("week_start"),
+      sb.from("class_events").select("class_id,event_date,kind,start_time,title").eq("event_date", ymd()),
     ]);
     if (cls.error) { $("#classes").innerHTML = `<p class="sub">불러오지 못했어요: ${esc(cls.error.message)}</p>`; return; }
 
@@ -1553,7 +1825,7 @@ const PAGES = {
 
     // ---------- 오늘 수업 ----------
     const doneClasses = classes.filter((c) => (c.students || []).length && (c.students || []).every((s) => doneToday.has(s.id))).length;
-    $("#todaySub").textContent = `${classes.length}개 반 중 ${doneClasses}개 반 기록 완료`;
+    $("#todaySub").textContent = `오늘 ${classes.length}개 반 중 ${doneClasses}개 반 기록 완료`;
     $("#classes").innerHTML = classes.length ? classes.map((c) => {
       const list = c.students || [];
       const done = list.filter((s) => doneToday.has(s.id)).length;
@@ -1579,6 +1851,66 @@ const PAGES = {
     }
     const next = classes.find((c) => (c.students || []).some((s) => !doneToday.has(s.id)));
     $("#quick").href = next ? `?p=check&class=${next.id}` : "#today-anchor";
+
+    // ---------- 다음 수업 (오늘 요일 → 시간 순) ----------
+    const DOW = "일월화수목금토"[new Date().getDay()];
+    const nowMin = new Date().getHours() * 60 + new Date().getMinutes();
+    const toMin = (t) => (t ? Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5)) : 9999);
+    const withSch = classes.map((c) => ({ c, ...parseSchedule(c.schedule) }));
+    const evToday = evs && !evs.error ? evs.data || [] : [];
+    const allOff = evToday.find((e) => e.kind === "off" && !e.class_id);
+    const todays = allOff ? [] : withSch.filter((x) => x.days.includes(DOW) && !evToday.some((e) => e.kind === "off" && e.class_id === x.c.id))
+      .concat(evToday.filter((e) => e.kind === "extra" && e.class_id).map((e) => ({ c: classes.find((c) => c.id === e.class_id), days: [DOW], time: e.start_time || "" })).filter((x) => x.c))
+      .sort((a, b) => toMin(a.time) - toMin(b.time));
+    const pending = (c) => (c.students || []).filter((s) => !doneToday.has(s.id)).length;
+    const heroPick = todays.find((x) => pending(x.c));
+    const recordedToday = classes.filter((c) => (c.students || []).some((s) => doneToday.has(s.id)));
+    const hero = $("#hero");
+    hero.classList.remove("done");
+    if (!classes.length) {
+      hero.innerHTML = `<div class="list" style="gap:6px"><span class="tag">시작하기</span><h2>첫 반을 만들어 볼까요?</h2><p>반을 만들고 회원을 추가하면 바로 기록할 수 있어요.</p></div><a class="go" href="#manage">반 만들기</a>`;
+    } else if (heroPick) {
+      const c = heroPick.c, list = c.students || [], done = list.length - pending(c);
+      const left = toMin(heroPick.time) - nowMin;
+      const when = !heroPick.time ? "오늘 수업" : left > 0 ? (left >= 60 ? `${Math.floor(left / 60)}시간 ${left % 60 ? (left % 60) + "분 " : ""}뒤` : `${left}분 뒤`) : left > -90 ? "지금 수업 중" : "오늘 수업";
+      hero.innerHTML = `<div class="list" style="gap:6px"><span class="tag">다음 수업 · ${when}</span>
+          <h2>${heroPick.time ? heroPick.time + " " : ""}${esc(c.name)}</h2>
+          <p>회원 ${list.length}명${done ? ` · ${done}명 기록함` : ""} · 지난 수업 기록이 미리 채워져 있어요</p></div>
+        <a class="go" href="?p=check&class=${c.id}">${done ? "이어서 기록" : "기록 시작"} <span aria-hidden="true">→</span></a>`;
+    } else if (todays.length || recordedToday.length) {
+      const last = recordedToday[recordedToday.length - 1] || todays[todays.length - 1].c;
+      hero.classList.add("done");
+      hero.innerHTML = `<div class="list" style="gap:6px"><span class="tag">오늘 수업 끝</span><h2>오늘 기록을 모두 마쳤어요</h2><p>학부모에게 리포트를 보내면 오늘 일은 끝이에요.</p></div>
+        <a class="go" href="?p=send&class=${last.id}">리포트 보내기 <span aria-hidden="true">→</span></a>`;
+    } else {
+      const nx = classes.find((c) => (c.students || []).length);
+      hero.innerHTML = allOff ? `<div class="list" style="gap:6px"><span class="tag">오늘은 휴강</span><h2>${esc(allOff.title || "오늘은 전체 휴강이에요")}</h2><p>수업 캘린더에서 이번 주 일정을 확인해 보세요.</p></div><a class="go" href="?p=calendar">캘린더 보기</a>`
+        : `<div class="list" style="gap:6px"><span class="tag">오늘은 수업이 없는 날</span><h2>${DOW}요일엔 잡힌 수업이 없어요</h2><p>보강 수업이 있었다면 반을 골라 기록할 수 있어요.</p></div>
+        ${nx ? `<a class="go" href="?p=check&class=${nx.id}">${esc(nx.name)} 기록하기</a>` : `<a class="go" href="#manage">회원 추가</a>`}`;
+    }
+
+    // ---------- 할 일 ----------
+    const IC = {
+      send: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>`,
+      up: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>`,
+      chat: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+      pen: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>`,
+    };
+    const todo = [];
+    recordedToday.forEach((c) => {
+      const n = (c.students || []).filter((s) => doneToday.has(s.id)).length;
+      todo.push({ hot: true, ic: IC.send, t: `${esc(c.name)} 오늘 기록 ${n}명`, s: "학부모에게 리포트를 보내 주세요", a: `<a class="btn small primary" href="?p=send&class=${c.id}">보내기</a>` });
+    });
+    const ready = students.filter((s) => s.progress === 100);
+    if (ready.length) todo.push({ ic: IC.up, t: `승급 가능 ${ready.length}명`, s: ready.map((s) => s.name).join(" · ") + " — 현재 단계 드릴 모두 완성", a: `<a class="btn small" href="#students">단계 바꾸기</a>` });
+    const mSurveys = surveys.filter((x) => (x.created_at || "").startsWith(MONTH));
+    if (mSurveys.length) todo.push({ ic: IC.chat, t: `이번 달 학부모 설문 ${mSurveys.length}건`, s: `"성과가 더 잘 보인다" ${mSurveys.filter((x) => x.answer === "yes").length}건`, a: `<button type="button" class="btn small" data-open-ops>보기</button>` });
+    const never = students.filter((s) => !s.last);
+    if (never.length) todo.push({ ic: IC.pen, t: `아직 기록이 없는 회원 ${never.length}명`, s: never.map((s) => s.name).join(" · "), a: `<a class="btn small" href="?p=check&class=${never[0].cls.id}">기록</a>` });
+    $("#todoCount").textContent = todo.length || "";
+    $("#todo").innerHTML = todo.length ? todo.map((x) => `
+      <div class="todo-item ${x.hot ? "hot" : ""}"><span class="ic">${x.ic}</span><div class="tx"><b>${x.t}</b><span class="sub">${esc(x.s)}</span></div>${x.a}</div>`).join("")
+      : `<p class="sub">지금은 할 일이 없어요. 수업이 끝나면 여기에 보낼 리포트가 나타나요.</p>`;
 
     // ---------- MVP 성공 기준 ----------
     const count = (a) => surveys.filter((x) => x.answer === a).length;
@@ -1647,6 +1979,7 @@ const PAGES = {
   document.addEventListener("click", async (e) => {
     const copy = e.target.closest("[data-copy]");
     if (copy) return copyText(reportLink(copy.dataset.copy));
+    if (e.target.closest("[data-open-ops]")) { $("#ops").open = true; $("#ops").scrollIntoView({ behavior: "smooth" }); return; }
     const share = e.target.closest("[data-share]");
     if (share) return shareReport(share.dataset.share, share.dataset.name);
     const relink = e.target.closest("[data-relink]");
@@ -1889,8 +2222,13 @@ const PAGES = {
   check: { title: "물결 드릴 체크", init() {
 
   const CLASS_ID = new URLSearchParams(location.search).get("class");
-  const TODAY = ymd();
-  const LABEL = { done: "완료", doing: "진행", none: "미실시" };
+  const QD = new URLSearchParams(location.search).get("date");
+  const TODAY = QD && /^\d{4}-\d{2}-\d{2}$/.test(QD) && QD <= ymd() ? QD : ymd(); // 캘린더에서 지난 수업을 누르면 그 날짜로 기록
+  const DQ = TODAY === ymd() ? "" : `&date=${TODAY}`;
+  const LABEL = { done: "완성", doing: "연습 중", none: "아직" };
+  const MARK = { done: "○", doing: "△", none: "✕" };
+  const RANK = { none: 0, doing: 1, done: 2 };
+  const NOTES = ["집중력이 좋아요", "물을 덜 무서워해요", "자세가 좋아졌어요", "호흡이 안정됐어요", "발차기가 힘차졌어요", "조금 더 연습이 필요해요"];
 
   let students = [], drillsByLevel = {}, latest = {}, todaySession = {};
   let idx = 0, picks = {}, startedAt = 0;
@@ -1903,7 +2241,7 @@ const PAGES = {
       .select("name, schedule, students(id,name,age,level,report_token)").eq("id", CLASS_ID).single();
     if (error) { $("#view").innerHTML = `<p class="sub">반을 찾을 수 없어요. 대시보드에서 다시 골라 주세요.</p>`; return; }
     students = (cls.students || []).sort((a, b) => a.name.localeCompare(b.name, "ko"));
-    $("#clsLabel").textContent = `${koDate()} · ${cls.name} ${cls.schedule || ""}`;
+    $("#clsLabel").textContent = `${koDate(dateOf(TODAY))}${DQ ? " · 지난 수업" : ""} · ${cls.name} ${cls.schedule || ""}`;
     if (!students.length) { $("#view").innerHTML = `<p class="sub">이 반에 회원이 없어요.</p>`; return; }
 
     const ids = students.map((s) => s.id);
@@ -1926,6 +2264,7 @@ const PAGES = {
       `<button type="button" data-i="${i}" class="${i === idx ? "cur" : ""} ${todaySession[s.id] ? "saved" : ""}">${esc(s.name)}</button>`).join("");
     const saved = students.filter((s) => todaySession[s.id]).length;
     $("#counter").textContent = `오늘 ${saved}/${students.length}명 기록`;
+    $("#recBar").style.width = Math.round((saved / students.length) * 100) + "%";
   }
 
   function render() {
@@ -1943,13 +2282,13 @@ const PAGES = {
     renderRoster();
     $("#view").innerHTML = `
       <div class="panel">
-        <div class="panel-head"><h2>${esc(s.level)} 드릴</h2><span class="sub">지난 기록이 미리 선택되어 있어요. 바뀐 것만 눌러 주세요.</span></div>
+        <div class="panel-head"><h2>${esc(s.level)} 드릴</h2><span class="sub">지난 기록이 미리 채워져 있어요. 바뀐 것만 한 번 누르세요.</span></div>
         <div>
           ${drills.map((d) => `
             <div class="drill">
-              <span>${esc(d.name)}</span>
-              <div class="tri" data-drill="${d.id}" role="group" aria-label="${esc(d.name)}">
-                ${["done", "doing", "none"].map((v) => `<button type="button" data-v="${v}" class="${picks[d.id] === v ? "on" : ""}" aria-pressed="${picks[d.id] === v}">${LABEL[v]}</button>`).join("")}
+              <span>${esc(d.name)}<span class="up" data-up="${d.id}"></span></span>
+              <div class="tri3" data-drill="${d.id}" data-prev="${prev[d.id] || "none"}" role="group" aria-label="${esc(d.name)}">
+                ${["none", "doing", "done"].map((v) => `<button type="button" data-v="${v}" class="${picks[d.id] === v ? "on" : ""}" aria-pressed="${picks[d.id] === v}" aria-label="${LABEL[v]}"><b aria-hidden="true">${MARK[v]}</b>${LABEL[v]}</button>`).join("")}
               </div>
             </div>`).join("") || `<p class="sub">이 단계의 드릴이 없어요.</p>`}
         </div>
@@ -1961,11 +2300,12 @@ const PAGES = {
           <div class="row between"><span class="sub">현재 진행률</span><b class="num">${pct}%</b></div>
           <div class="bar"><i style="width:${pct}%"></i></div>
         </div>
-        <label>한 줄 코멘트 (선택)<input id="comment" maxlength="120" value="${esc(sess.comment || "")}" placeholder="예: 호흡할 때 고개가 많이 들려요"></label>
+        <label>한 줄 코멘트 (선택 · 아래 문구를 눌러도 돼요)<input id="comment" maxlength="120" value="${esc(sess.comment || "")}" placeholder="예: 호흡할 때 고개가 많이 들려요"></label>
+        <div class="quick-notes">${NOTES.map((n) => `<button type="button" data-note="${n}">+ ${n}</button>`).join("")}</div>
         <label>영상 추가 (선택 · 10~20초 · 50MB 이하)<input id="video" type="file" accept="video/*"></label>
         ${sess.video_path ? `<p class="sub">오늘 올린 영상이 있어요. 새로 고르면 바뀌어요.</p>` : ""}
         <div class="actions">
-          <button class="btn primary block" id="save">${idx < students.length - 1 ? "저장하고 다음 회원 →" : "저장하고 마치기"}</button>
+          <button class="btn primary block" id="save">${idx < students.length - 1 ? `저장하고 다음 · ${esc(students[idx + 1].name)} →` : "저장하고 리포트 보내기 →"}</button>
           <button class="btn block" id="skip" type="button">건너뛰기</button>
         </div>
       </div>`;
@@ -1975,11 +2315,21 @@ const PAGES = {
     const r = e.target.closest("#roster button");
     if (r) { idx = Number(r.dataset.i); render(); return; }
 
-    const b = e.target.closest(".tri button");
+    const b = e.target.closest(".tri3 button");
     if (b) {
       const tri = b.parentElement;
       picks[tri.dataset.drill] = b.dataset.v;
       tri.querySelectorAll("button").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
+      const up = document.querySelector(`[data-up="${tri.dataset.drill}"]`);
+      if (up) up.textContent = RANK[b.dataset.v] > RANK[tri.dataset.prev] ? "▲ 오늘 올라감" : "";
+      return;
+    }
+    const note = e.target.closest("[data-note]");
+    if (note) {
+      const input = $("#comment");
+      const v = input.value.trim();
+      if (!v.includes(note.dataset.note)) input.value = (v ? v + " " : "") + note.dataset.note;
+      input.value = input.value.slice(0, 120);
       return;
     }
     if (e.target.id === "skip") return next();
@@ -2026,8 +2376,335 @@ const PAGES = {
 
   function next() {
     if (idx < students.length - 1) { idx++; render(); window.scrollTo(0, 0); }
-    else location.href = "?p=teacher";
+    else location.href = `?p=send&class=${CLASS_ID}${DQ}`;
   }
+
+  addBackButton($("#backSlot"), "?p=teacher");
+  guardConfig();
+  load();
+
+  } },
+  calendar: { title: "물결 수업 캘린더", init() {
+
+  const q = new URLSearchParams(location.search);
+  const TODAY = ymd();
+  const DOW = "일월화수목금토";
+  const KLABEL = { off: "휴강", extra: "보강", etc: "일정" };
+  let VIEW = q.get("view") === "month" ? "month" : "week";
+  let SEL = /^\d{4}-\d{2}-\d{2}$/.test(q.get("d") || "") ? q.get("d") : TODAY;
+  let CUR = dateOf(SEL);
+  let CLASSES = [], EVENTS = [], DONE = {}, KIND = "off", EV_OK = true;
+
+  function parseSch(sch) {
+    const m = String(sch || "").trim().match(/^([월화수목금토일]*)\s*(\d{1,2}:\d{2})?/);
+    return { days: m ? [...m[1]] : [], time: m && m[2] ? m[2].padStart(5, "0") : "" };
+  }
+  const addD = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  const monday = (d) => addD(d, -((d.getDay() + 6) % 7));
+
+  async function load() {
+    const user = await requireTeacher();
+    const [me, cls, ses, ev] = await Promise.all([
+      sb.from("teachers").select("name").eq("id", user.id).maybeSingle(),
+      sb.from("classes").select("id,name,schedule,created_at,students(id)").order("created_at"),
+      sb.from("sessions").select("student_id,lesson_date"),
+      sb.from("class_events").select("id,class_id,event_date,kind,start_time,title").order("event_date"),
+    ]);
+    renderSide("record", me.data?.name);
+    if (cls.error) { $("#calMain").innerHTML = `<p class="sub">불러오지 못했어요: ${esc(cls.error.message)}</p>`; return; }
+    CLASSES = cls.data.map((c) => ({ ...c, ...parseSch(c.schedule), n: (c.students || []).length }));
+    const owner = {};
+    CLASSES.forEach((c) => (c.students || []).forEach((s) => (owner[s.id] = c.id)));
+    DONE = {};
+    (ses.data || []).forEach((x) => { const cid = owner[x.student_id]; if (cid) { const d = (DONE[x.lesson_date] ||= {}); d[cid] = (d[cid] || 0) + 1; } });
+    EV_OK = !ev.error;
+    EVENTS = EV_OK ? ev.data || [] : [];
+    $("#evClass").innerHTML = `<option value="">전체 반</option>` + CLASSES.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join("");
+    if (!EV_OK) $("#evMsg").textContent = "휴강·보강을 저장하려면 Supabase SQL Editor에서 최신 schema.sql을 한 번 실행해 주세요.";
+    render();
+  }
+
+  function statusOf(c, date) {
+    const done = (DONE[date] || {})[c.id] || 0;
+    if (!c.n) return ["empty", "회원 없음"];
+    if (date > TODAY) return ["future", `${c.n}명`];
+    if (done >= c.n) return ["done", "✓ 기록 완료"];
+    if (date === TODAY) return ["today", done ? `${done}/${c.n}명 기록` : `오늘 · ${c.n}명`];
+    return done ? ["part", `${done}/${c.n}명 기록`] : ["miss", `미기록 ${c.n}명`];
+  }
+
+  // 그 날의 수업·일정 목록
+  function itemsOn(date) {
+    const dow = DOW[dateOf(date).getDay()];
+    const evs = EVENTS.filter((e) => e.event_date === date);
+    const allOff = evs.find((e) => e.kind === "off" && !e.class_id);
+    const out = [];
+    if (allOff) out.push({ time: "", name: allOff.title || "전체 휴강", cls: "off", sub: "모든 반 휴강", ev: allOff });
+    CLASSES.filter((c) => c.days.includes(dow)).forEach((c) => {
+      const off = allOff || evs.find((e) => e.kind === "off" && e.class_id === c.id);
+      if (off) { if (!allOff) out.push({ time: c.time, name: c.name, cls: "off", sub: "휴강" + (off.title ? " · " + off.title : ""), ev: off, c }); return; }
+      const [st, sub] = statusOf(c, date);
+      out.push({ time: c.time, name: c.name, cls: st, sub, c });
+    });
+    evs.filter((e) => e.kind !== "off").forEach((e) => {
+      const c = CLASSES.find((x) => x.id === e.class_id);
+      const st = e.kind === "extra" && c ? statusOf(c, date) : null;
+      out.push({ time: e.start_time || "", name: (c ? c.name + " " : "") + (e.kind === "extra" ? "보강" : e.title || "일정"),
+        cls: e.kind, sub: e.kind === "extra" ? (st ? st[1] : "") + (e.title ? " · " + e.title : "") : e.title && c ? e.title : KLABEL[e.kind], ev: e, c: e.kind === "extra" ? c : null });
+    });
+    return out.sort((a, b) => (a.time || "00:00").localeCompare(b.time || "00:00"));
+  }
+  const canRecord = (it, date) => it.c && it.cls !== "off" && date <= TODAY && it.c.n;
+  const recordHref = (it, date) => `?p=check&class=${it.c.id}${date === TODAY ? "" : "&date=" + date}`;
+
+  function render() {
+    document.querySelectorAll("[data-view]").forEach((b) => b.classList.toggle("on", b.dataset.view === VIEW));
+    if (VIEW === "week") week(); else month();
+    renderDay();
+    history.replaceState(null, "", `?p=calendar&view=${VIEW}&d=${SEL}`);
+  }
+
+  function week() {
+    const mon = monday(CUR);
+    const days = [...Array(7)].map((_, i) => ymd(addD(mon, i)));
+    const end = dateOf(days[6]);
+    $("#calRange").textContent = `${mon.getMonth() + 1}월 ${mon.getDate()}일 – ${end.getMonth() + 1 === mon.getMonth() + 1 ? "" : end.getMonth() + 1 + "월 "}${end.getDate()}일`;
+    const all = days.map((d) => itemsOn(d));
+    const hrs = all.flat().map((it) => it.time).filter(Boolean).map((t) => Number(t.slice(0, 2)));
+    let h0 = hrs.length ? Math.min(...hrs) : 15, h1 = hrs.length ? Math.max(...hrs) : 20;
+    if (h1 - h0 < 4) h1 = h0 + 4;
+    const hours = [...Array(h1 - h0 + 1)].map((_, i) => h0 + i);
+    const ev = (it, d) => {
+      const tag = canRecord(it, d) ? "a" : "button";
+      return `<${tag} ${tag === "a" ? `href="${recordHref(it, d)}"` : `type="button" data-day="${d}"`} class="ev ev-${it.cls}"><b>${esc(it.name)}</b><span>${it.time ? it.time + " · " : ""}${esc(it.sub)}</span></${tag}>`;
+    };
+    const head = days.map((d, i) => `<button type="button" class="wk-h ${d === TODAY ? "today" : ""} ${d === SEL ? "sel" : ""}" data-day="${d}" style="grid-column:${i + 2}"><span${i === 6 ? ' style="color:var(--warn)"' : ""}>${DOW[(i + 1) % 7]}</span><b>${dateOf(d).getDate()}</b></button>`).join("");
+    const allDay = all.some((list) => list.some((it) => !it.time));
+    let rows = `<div></div>${head}`;
+    if (allDay) rows += `<div class="wk-t">종일</div>` + days.map((d, i) => `<div class="wk-c ${d === TODAY ? "today" : ""}" style="min-height:0">${all[i].filter((it) => !it.time).map((it) => ev(it, d)).join("")}</div>`).join("");
+    hours.forEach((h) => {
+      rows += `<div class="wk-t">${String(h).padStart(2, "0")}:00</div>` +
+        days.map((d, i) => `<div class="wk-c ${d === TODAY ? "today" : ""}">${all[i].filter((it) => it.time && Number(it.time.slice(0, 2)) === h).map((it) => ev(it, d)).join("")}</div>`).join("");
+    });
+    $("#calMain").innerHTML = CLASSES.length ? `<div class="wk">${rows}</div>` : `<p class="sub">아직 반이 없어요. <a href="?p=teacher#manage">반 만들기</a>에서 요일·시간을 정하면 캘린더에 자동으로 나와요.</p>`;
+  }
+
+  function month() {
+    const first = new Date(CUR.getFullYear(), CUR.getMonth(), 1);
+    const start = monday(first);
+    const last = new Date(CUR.getFullYear(), CUR.getMonth() + 1, 0);
+    const weeks = Math.ceil((((last - start) / 86400000) + 1) / 7);
+    $("#calRange").textContent = `${CUR.getFullYear()}년 ${CUR.getMonth() + 1}월`;
+    let html = "월화수목금토일".split("").map((d, i) => `<div class="mo-h"${i === 6 ? ' style="color:var(--warn)"' : ""}>${d}</div>`).join("");
+    for (let i = 0; i < weeks * 7; i++) {
+      const dt = addD(start, i), d = ymd(dt), its = itemsOn(d);
+      const out = dt.getMonth() !== CUR.getMonth();
+      html += `<button type="button" class="mcell ${out ? "out" : ""} ${d === TODAY ? "today" : ""} ${d === SEL ? "sel" : ""}" data-day="${d}" aria-label="${dt.getMonth() + 1}월 ${dt.getDate()}일 · ${its.length ? "수업·일정 " + its.length + "개" : "일정 없음"}">
+        <span class="d ${dt.getDay() === 0 ? "sun" : ""}">${dt.getDate()}</span>
+        <span class="chips">${its.slice(0, 3).map((it) => `<span class="chip2 ev-${it.cls}">${it.time ? it.time + " " : ""}${esc(it.name)}</span>`).join("")}</span>
+        ${its.length > 3 ? `<span class="more">+${its.length - 3}개 더</span>` : ""}</button>`;
+    }
+    $("#calMain").innerHTML = `<div class="mo">${html}</div>`;
+  }
+
+  function renderDay() {
+    const dt = dateOf(SEL), its = itemsOn(SEL);
+    $("#calDay").innerHTML = `
+      <div class="panel-head"><h2>${dt.getMonth() + 1}월 ${dt.getDate()}일 ${DOW[dt.getDay()]}요일</h2><span class="sub">${its.length ? `수업·일정 ${its.length}개` : ""}</span></div>
+      <div class="list" style="gap:8px">
+        ${its.length ? its.map((it) => `
+          <div class="day-item ev-${it.cls}">
+            <span class="t">${it.time || "종일"}</span>
+            <div class="tx"><b>${esc(it.name)}</b><span style="font-size:12.5px">${esc(it.sub)}</span></div>
+            ${canRecord(it, SEL) ? `<a class="btn small ${it.cls === "today" ? "" : "primary"}" href="${recordHref(it, SEL)}">${it.cls === "done" ? "다시 보기" : "기록"}</a>` : ""}
+            ${it.ev ? `<button type="button" class="btn small" data-del-ev="${it.ev.id}">삭제</button>` : ""}
+          </div>`).join("") : `<p class="sub">이 날은 수업이 없어요.</p>`}
+        <button type="button" class="btn block" id="addHere" style="border-style:dashed">+ 이 날에 휴강·보강 추가</button>
+      </div>`;
+    if (!$("#evDate").value || document.activeElement !== $("#evDate")) $("#evDate").value = SEL;
+  }
+
+  function notice(row) {
+    const c = CLASSES.find((x) => x.id === row.class_id);
+    const dt = dateOf(row.event_date);
+    const when = `${dt.getMonth() + 1}월 ${dt.getDate()}일(${DOW[dt.getDay()]})`;
+    const who = c ? c.name : "전체 반";
+    if (row.kind === "off") return `[물결 수영] ${when} ${who} 수업은 휴강입니다.${row.title ? ` (${row.title})` : ""} 참고 부탁드려요.`;
+    if (row.kind === "extra") return `[물결 수영] ${who} 보강 수업 안내드려요. ${when}${row.start_time ? " " + row.start_time : ""}에 진행합니다.${row.title ? ` (${row.title})` : ""}`;
+    return `[물결 수영] ${when}${row.start_time ? " " + row.start_time : ""} ${row.title || "일정"} 안내드려요.${c ? ` (${c.name})` : ""}`;
+  }
+
+  async function reloadEvents() {
+    const ev = await sb.from("class_events").select("id,class_id,event_date,kind,start_time,title").order("event_date");
+    if (!ev.error) EVENTS = ev.data || [];
+    render();
+  }
+
+  document.addEventListener("click", async (e) => {
+    const v = e.target.closest("[data-view]");
+    if (v) { VIEW = v.dataset.view; render(); return; }
+    if (e.target.closest("#calPrev") || e.target.closest("#calNext")) {
+      const dir = e.target.closest("#calPrev") ? -1 : 1;
+      CUR = VIEW === "week" ? addD(CUR, dir * 7) : new Date(CUR.getFullYear(), CUR.getMonth() + dir, 1);
+      SEL = VIEW === "week" ? ymd(addD(monday(CUR), SEL === TODAY ? (dateOf(TODAY).getDay() + 6) % 7 : 0)) : ymd(CUR);
+      render(); return;
+    }
+    if (e.target.closest("#calToday")) { SEL = TODAY; CUR = dateOf(TODAY); render(); return; }
+    const day = e.target.closest("[data-day]");
+    if (day) {
+      SEL = day.dataset.day;
+      if (VIEW === "month" && dateOf(SEL).getMonth() !== CUR.getMonth()) CUR = dateOf(SEL);
+      render();
+      if (window.innerWidth < 1080) $("#calDay").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    if (e.target.closest("#addHere")) { $("#evDate").value = SEL; $("#evForm").scrollIntoView({ behavior: "smooth", block: "start" }); $("#evTitle").focus({ preventScroll: true }); return; }
+    const k = e.target.closest("[data-kind]");
+    if (k) {
+      KIND = k.dataset.kind;
+      document.querySelectorAll("#evKind button").forEach((b) => { b.classList.toggle("on", b === k); b.setAttribute("aria-pressed", b === k); });
+      $("#evTitle").placeholder = { off: "예: 수영장 점검", extra: "예: 12/9 휴강 보강", etc: "예: 구청장배 대회" }[KIND];
+      return;
+    }
+    const del = e.target.closest("[data-del-ev]");
+    if (del) {
+      if (del.dataset.confirm !== "1") { del.dataset.confirm = "1"; del.textContent = "삭제할까요?"; setTimeout(() => { del.dataset.confirm = ""; del.textContent = "삭제"; }, 3000); return; }
+      const { error } = await sb.from("class_events").delete().eq("id", del.dataset.delEv);
+      if (error) return toast("삭제하지 못했어요: " + error.message);
+      toast("일정을 삭제했어요.");
+      reloadEvents();
+    }
+  });
+
+  $("#evForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const row = { class_id: $("#evClass").value || null, event_date: $("#evDate").value, kind: KIND, start_time: $("#evTime").value || null, title: $("#evTitle").value.trim() || null };
+    if (!row.event_date) return ($("#evMsg").textContent = "날짜를 골라 주세요.");
+    if (KIND === "extra" && !row.start_time) return ($("#evMsg").textContent = "보강은 시간을 정해 주세요.");
+    if (KIND === "extra" && !row.class_id) return ($("#evMsg").textContent = "보강할 반을 골라 주세요.");
+    if (KIND === "etc" && !row.title) return ($("#evMsg").textContent = "어떤 일정인지 메모에 적어 주세요. (예: 구청장배 대회)");
+    $("#evSave").disabled = true;
+    const { error } = await sb.from("class_events").insert(row);
+    $("#evSave").disabled = false;
+    if (error) return ($("#evMsg").textContent = "저장하지 못했어요: " + error.message + (EV_OK ? "" : " · 최신 schema.sql을 실행해 주세요."));
+    let msg = `✓ ${dateOf(row.event_date).getMonth() + 1}/${dateOf(row.event_date).getDate()} ${KLABEL[KIND]} 일정을 추가했어요.`;
+    if ($("#evNotice").checked) {
+      const text = notice(row);
+      msg += (await copyQuiet(text)) ? `\n학부모 안내 문구를 복사했어요. 카카오톡에 붙여넣으세요:\n"${text}"` : `\n안내 문구: "${text}"`;
+    }
+    $("#evMsg").textContent = msg;
+    $("#evTitle").value = ""; $("#evTime").value = "";
+    SEL = row.event_date; CUR = dateOf(SEL);
+    reloadEvents();
+  });
+
+  addBackButton($("#backSlot"), "?p=teacher", true);
+  guardConfig();
+  load();
+
+  } },
+  send: { title: "물결 리포트 보내기", init() {
+
+  const CLASS_ID = new URLSearchParams(location.search).get("class");
+  const QD = new URLSearchParams(location.search).get("date");
+  const TODAY = QD && /^\d{4}-\d{2}-\d{2}$/.test(QD) && QD <= ymd() ? QD : ymd();
+  const DQ = TODAY === ymd() ? "" : `&date=${TODAY}`;
+  const RANK = { none: 0, doing: 1, done: 2 };
+  let ROWS = [], TEACHER = "";
+  const MSG_KEY = "mg-send-msg";
+
+  async function load() {
+    const user = await requireTeacher();
+    const me = await sb.from("teachers").select("name").eq("id", user.id).maybeSingle();
+    TEACHER = me.data?.name || "";
+    renderSide("record", TEACHER);
+    const { data: cls, error } = await sb.from("classes").select("name, schedule, students(id,name,age,level,report_token)").eq("id", CLASS_ID).single();
+    if (error) { $("#sendDone").innerHTML = `<p class="sub">반을 찾을 수 없어요. 대시보드에서 다시 골라 주세요.</p>`; return; }
+    const students = (cls.students || []).sort((a, b) => a.name.localeCompare(b.name, "ko"));
+    const ids = students.map((s) => s.id);
+    const [{ data: drills }, { data: records }, { data: sessions }] = ids.length ? await Promise.all([
+      sb.from("drills").select("id,name").order("sort"),
+      sb.from("records").select("student_id,drill_id,lesson_date,status").in("student_id", ids).order("lesson_date"),
+      sb.from("sessions").select("student_id,lesson_date,comment,video_path,input_seconds").in("student_id", ids).eq("lesson_date", TODAY),
+    ]) : [{ data: [] }, { data: [] }, { data: [] }];
+    const dname = Object.fromEntries((drills || []).map((d) => [d.id, d.name]));
+    const today = Object.fromEntries((sessions || []).map((x) => [x.student_id, x]));
+    // 오늘 올라간 드릴 = 오늘 상태가 그 전 마지막 상태보다 높은 드릴
+    const before = {}, now = {};
+    (records || []).forEach((r) => {
+      const box = r.lesson_date < TODAY ? before : r.lesson_date === TODAY ? now : null;
+      if (box) (box[r.student_id] ||= {})[r.drill_id] = r.status;
+    });
+    ROWS = students.filter((s) => today[s.id]).map((s) => {
+      const ups = Object.entries(now[s.id] || {}).filter(([d, st]) => RANK[st] > RANK[(before[s.id] || {})[d] || "none"]).map(([d, st]) => ({ name: dname[d] || "드릴", st }));
+      return { s, sess: today[s.id], ups, on: true };
+    });
+    const others = students.filter((s) => !today[s.id]);
+    const secs = ROWS.map((r) => r.sess.input_seconds).filter(Boolean);
+    const total = secs.reduce((a, b) => a + b, 0);
+    const upCount = ROWS.reduce((a, r) => a + r.ups.length, 0);
+
+    $("#sendEyebrow").textContent = `${koDate(dateOf(TODAY))} · ${cls.name} ${cls.schedule || ""}`;
+    $("#sendDone").innerHTML = ROWS.length ? `
+      <span class="ok" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg></span>
+      <h2 style="margin:4px 0 0;font-family:var(--display);font-size:24px">${esc(cls.name)} 기록 끝!</h2>
+      <p class="sub">${ROWS.length}명${secs.length ? ` · ${total >= 60 ? Math.floor(total / 60) + "분 " : ""}${total % 60}초 걸렸어요` : ""}${upCount ? ` · 오늘 올라간 드릴 ${upCount}개` : ""}</p>
+      ${others.length ? `<p class="sub">아직 기록 안 한 회원 ${others.length}명 · <a href="?p=check&class=${CLASS_ID}${DQ}">이어서 기록하기</a></p>` : ""}`
+      : `<p>오늘 이 반에서 기록한 회원이 아직 없어요.</p><a class="btn primary" href="?p=check&class=${CLASS_ID}${DQ}">기록하러 가기</a>`;
+
+    let saved = null;
+    try { saved = localStorage.getItem(MSG_KEY); } catch {}
+    $("#sendMsg").value = saved || `안녕하세요, 물결 수영 ${TEACHER ? TEACHER + " 강사" : "강사"}입니다. ${DQ ? md(TODAY) + " " : "오늘 "}{이름}의 수업 기록${ROWS.some((r) => r.sess.video_path) ? "과 영상" : ""}을 정리했어요. 아래 링크에서 확인해 주세요.`;
+    renderList();
+  }
+
+  function renderList() {
+    $("#sendList").innerHTML = ROWS.length ? ROWS.map((r, i) => {
+      const note = r.ups.length ? `▲ ${r.ups.slice(0, 2).map((u) => `${u.name} ${u.st === "done" ? "완성" : "연습 시작"}`).join(", ")}${r.ups.length > 2 ? ` 외 ${r.ups.length - 2}개` : ""}` : (r.sess.comment ? "코멘트 있음" : "변화 없음");
+      return `<div class="send-row ${r.sent ? "sent" : ""}">
+        <input type="checkbox" data-pick="${i}" ${r.on ? "checked" : ""} aria-label="${esc(r.s.name)} 선택">
+        <div class="tx"><b>${esc(r.s.name)}</b><span class="${r.ups.length ? "up" : "sub"}">${esc(note)}${r.sess.video_path ? " · 영상 있음" : ""}</span></div>
+        <a class="btn small" href="?p=report&t=${r.s.report_token}">미리 보기</a>
+        <button type="button" class="btn small primary" data-one="${i}">보내기</button>
+      </div>`;
+    }).join("") : `<p class="sub">보낼 리포트가 없어요.</p>`;
+    const n = ROWS.filter((r) => r.on).length;
+    $("#sendCopy").textContent = n ? `선택한 ${n}명 링크 한 번에 복사` : "보낼 회원을 골라 주세요";
+    $("#sendCopy").disabled = !n;
+    $("#sendAll").textContent = ROWS.length && ROWS.every((r) => r.on) ? "모두 해제" : "모두 선택";
+  }
+
+  const msgFor = (r) => $("#sendMsg").value.replaceAll("{이름}", r.s.name).trim() + "\n" + reportLink(r.s.report_token);
+
+  $("#sendMsg").addEventListener("input", () => { try { localStorage.setItem(MSG_KEY, $("#sendMsg").value); } catch {} });
+  document.addEventListener("change", (e) => {
+    const c = e.target.closest("[data-pick]");
+    if (c) { ROWS[Number(c.dataset.pick)].on = c.checked; renderList(); }
+  });
+  document.addEventListener("click", async (e) => {
+    if (e.target.id === "sendAll") { const all = ROWS.every((r) => r.on); ROWS.forEach((r) => (r.on = !all)); renderList(); return; }
+    const one = e.target.closest("[data-one]");
+    if (one) {
+      const r = ROWS[Number(one.dataset.one)];
+      const text = msgFor(r);
+      if (IS_MOBILE && navigator.share) {
+        try { await navigator.share({ title: `${r.s.name}의 수영 리포트`, text }); r.sent = true; renderList(); $("#sendState").textContent = `✓ ${r.s.name} 리포트를 보냈어요.`; }
+        catch (err) { if (!err || err.name !== "AbortError") { if (await copyQuiet(text)) { r.sent = true; renderList(); $("#sendState").textContent = `✓ ${r.s.name} 문구와 링크를 복사했어요. 카카오톡에 붙여넣어 주세요.`; } } }
+      } else if (await copyQuiet(text)) {
+        r.sent = true; renderList();
+        $("#sendState").textContent = `✓ ${r.s.name} 문구와 링크를 복사했어요. ${r.s.name} 보호자 카카오톡에 붙여넣어 주세요.`;
+      } else shareReport(r.s.report_token, r.s.name);
+      return;
+    }
+    if (e.target.id === "sendCopy") {
+      const pick = ROWS.filter((r) => r.on);
+      const text = pick.map((r) => `[${r.s.name}]\n${msgFor(r)}`).join("\n\n");
+      if (await copyQuiet(text)) {
+        pick.forEach((r) => (r.sent = true)); renderList();
+        $("#sendState").textContent = `✓ ${pick.length}명 문구와 링크를 복사했어요. 메모장에 붙여 두고 보호자마다 해당 부분을 보내 주세요.`;
+      } else $("#sendState").textContent = "자동 복사가 막혀 있어요. 회원마다 [보내기]를 눌러 주세요.";
+    }
+  });
 
   addBackButton($("#backSlot"), "?p=teacher");
   guardConfig();
@@ -2084,6 +2761,80 @@ const PAGES = {
   const LABEL = { done: "완료", doing: "연습 중", none: "시작 전" };
   const zone = (v) => (v >= 80 ? "완성" : v >= 40 ? "성장 중" : "연습 필요");
   const lessonsIn = (key) => R.sessions.filter((x) => mKey(x.date) === key).length;
+  const OBJ = { breath: "호흡을", kick: "발차기를", arm: "팔 동작을", form: "자세·거리를" };
+  const SUBJ = { breath: "호흡이", kick: "발차기가", arm: "팔 동작이", form: "자세·거리가" };
+  let OPEN = false; // 자세한 분석표 펼침 상태 (달을 바꿔도 유지)
+  let CERTS = [];   // 받은 수료증 (단계별)
+
+  // 드릴별 '완성'이 된 날 (그 달 말까지 기준, 다시 내려가면 지움)
+  function doneDates(key) {
+    const end = key + "-31", out = {};
+    R.records.forEach((r) => { if (r.date > end) return; if (r.status === "done") { if (!out[r.drill_id]) out[r.drill_id] = r.date; } else delete out[r.drill_id]; });
+    return out;
+  }
+  // 단계별 수료 여부: 그 단계 드릴을 모두 완성했으면 수료 (수료일 = 마지막 도장 날)
+  function certsAt(key) {
+    const dd = doneDates(key);
+    const all = R.all_drills && R.all_drills.length ? R.all_drills : R.drills.map((d) => ({ ...d, level: R.student.level, level_order: 0 }));
+    const by = {};
+    all.forEach((d) => (by[d.level] ||= { level: d.level, order: d.level_order, drills: [] }).drills.push(d));
+    return Object.values(by).sort((a, b) => a.order - b.order).filter((g) => g.drills.length && g.drills.every((d) => dd[d.id]))
+      .map((g) => {
+        const date = g.drills.map((d) => dd[d.id]).sort().pop();
+        const first = R.records.filter((r) => g.drills.some((d) => d.id === r.drill_id)).map((r) => r.date).sort()[0] || date;
+        return { level: g.level, date, drills: g.drills.map((d) => d.name), lessons: R.sessions.filter((x) => x.date >= first && x.date <= date).length,
+          weeks: Math.max(1, Math.round((dateOf(date) - dateOf(first)) / (7 * 86400000))) };
+      });
+  }
+  const certDate = (d) => `${d.slice(0, 4)}년 ${Number(d.slice(5, 7))}월 ${Number(d.slice(8, 10))}일`;
+  function certHtml(c) {
+    return `<div class="cert"><div class="cert-in">
+      <span class="en">CERTIFICATE OF COMPLETION</span>
+      <h2>수료증</h2>
+      <div class="lv">${esc(c.level)}</div>
+      <div class="nm">${esc(R.student.name)}</div>
+      <p>위 어린이는 물결 수영 ${esc(c.level)}의 드릴 ${c.drills.length}개를<br>꾸준한 연습으로 모두 완성하였기에 이 증서를 드립니다.</p>
+      <div class="drs">${c.drills.map((n) => `<span>${esc(n)}</span>`).join("")}</div>
+      <div class="ft"><div>${certDate(c.date)}<br><span style="color:#5d6385">수업 ${c.lessons}회 · ${c.weeks}주</span></div>
+        <div style="display:flex;align-items:center;gap:1.6cqw"><div style="text-align:right">${esc(R.class_name)}<br>담당 강사 <b style="font-family:var(--display)">${esc(R.teacher_name || "")}</b></div><div class="seal">물결<span style="font-size:1.2cqw">완주 인증</span></div></div></div>
+      <div class="brand2">물결 · 수영 성장 기록 리포트</div>
+    </div></div>`;
+  }
+  function openCert(level, party) {
+    const c = CERTS.find((x) => x.level === level); if (!c) return;
+    document.getElementById("certSheet")?.remove();
+    const w = document.createElement("div");
+    w.id = "certSheet"; w.className = "cert-wrap" + (party ? " party-wrap" : "");
+    w.innerHTML = party
+      ? `<div class="party" role="dialog" aria-modal="true" aria-label="수료 축하">
+          <span class="sub" style="color:#c9d3ff">${certDate(c.date)}</span>
+          <h2>축하해요!<br>${esc(R.student.name)} 어린이가<br>${esc(c.level)}${josa(c.level, "을", "를")} 수료했어요</h2>
+          <span style="color:#dde3ff">드릴 ${c.drills.length}개를 모두 완성 · ${c.weeks}주 걸렸어요</span>
+          <div class="mini">${certHtml(c)}</div>
+          <div class="list" style="gap:8px;width:100%">
+            <button type="button" class="btn primary block" data-cert-open>수료증 크게 보기</button>
+            <button type="button" class="btn block" data-cert-share>카카오톡 등으로 자랑하기</button>
+            <button type="button" class="btn block" data-cert-close>리포트 보기</button>
+          </div></div>`
+      : `<div class="cert-box" role="dialog" aria-modal="true" aria-label="${esc(c.level)} 수료증">${certHtml(c)}
+          <div class="row wrap"><button type="button" class="btn primary" data-cert-print>PDF로 저장 · 인쇄</button><button type="button" class="btn" data-cert-share>자랑하기</button><button type="button" class="btn" data-cert-close>닫기</button></div></div>`;
+    document.body.appendChild(w);
+    w.addEventListener("click", async (e) => {
+      if (e.target === w || e.target.closest("[data-cert-close]")) return w.remove();
+      if (e.target.closest("[data-cert-open]")) return openCert(level, false);
+      if (e.target.closest("[data-cert-print]")) {
+        const st = document.createElement("style"); st.textContent = "@page { size: A4 landscape; margin: 10mm; }"; document.head.appendChild(st);
+        document.body.classList.add("print-cert"); window.print();
+        setTimeout(() => { document.body.classList.remove("print-cert"); st.remove(); }, 500);
+        return;
+      }
+      if (e.target.closest("[data-cert-share]")) {
+        const text = `${R.student.name} 어린이가 ${c.level}${josa(c.level, "을", "를")} 수료했어요! 🎉`;
+        if (navigator.share && IS_MOBILE) { try { await navigator.share({ title: "물결 수료증", text, url: location.href }); } catch {} }
+        else if (await copyQuiet(text + "\n" + location.href)) toast("자랑 문구와 링크를 복사했어요. 카카오톡에 붙여넣어 보세요.");
+      }
+    });
+  }
 
   function catScores(key) {
     const st = statusAt(key);
@@ -2176,7 +2927,58 @@ const PAGES = {
     let surveyed = false;
     try { surveyed = localStorage.getItem(`mg-survey-${TOKEN}-${month}`) === "1"; } catch {}
 
-    $("#view").innerHTML = `
+    // ---------- 한 문장 요약 ----------
+    const real = cs.map((c, i) => ({ ...c, d: csPrev && !c.empty && !csPrev[i].empty ? c.v - csPrev[i].v : null, pv: csPrev && !csPrev[i].empty ? csPrev[i].v : null })).filter((c) => !c.empty);
+    const newly = real.filter((c) => c.v >= 80 && (c.pv == null ? !hasPrev ? false : true : c.pv < 80)).sort((a, b) => b.v - a.v)[0];
+    const most = [...real].filter((c) => c.d > 0).sort((a, b) => b.d - a.d)[0];
+    const doneN = R.drills.filter((d) => st[d.id] === "done").length;
+    const headline = R.drills.length && doneN === R.drills.length ? `${esc(s.level)} 드릴을 모두 완성했어요`
+      : newly ? `${OBJ[newly.id]} 완성했어요`
+      : most ? `${SUBJ[most.id]} 가장 많이 늘었어요`
+      : nextGoals.length ? `<b>${esc(nextGoals[0].name)}</b> 연습 중이에요` : "꾸준히 연습하고 있어요";
+    const zc = (v) => (v >= 80 ? "good" : v >= 40 ? "mid" : "low");
+    // ---------- 스탬프판 · 수료증 ----------
+    const dd = doneDates(month);
+    CERTS = certsAt(month);
+    const curCert = CERTS.find((c) => c.level === s.level);
+    const stamps = R.drills.map((d, i) => ({ name: d.name, date: dd[d.id], rot: ((i * 37) % 17) - 8 }));
+    const got = stamps.filter((x) => x.date).length;
+    const fresh = stamps.filter((x) => x.date && x.date.startsWith(month)).length;
+    const stampHtml = R.drills.length ? `
+      <section class="ib-sheet" id="stamps">
+        <div class="row between wrap"><div><h2 class="ib-title" style="margin:0">${esc(s.level)} 스탬프판</h2><span class="sub">드릴을 완성할 때마다 도장이 하나씩 · ${stamps.length}개를 모으면 수료증!</span></div>
+          ${fresh ? `<span class="chip warn">이번 달 새 도장 ${fresh}개</span>` : ""}</div>
+        <div class="stamps" style="margin-top:14px">${stamps.map((x, i) => x.date
+          ? `<div class="stamp on ${x.date.startsWith(month) ? "new" : ""}"><span class="c" style="transform:rotate(${x.rot}deg)"><svg width="24" height="12" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 7c3-4 5-4 8 0s5 4 8 0 5-4 8 0"/></svg>${x.date.startsWith(month) ? "NEW" : md(x.date)}</span><span class="n">${esc(x.name)}</span></div>`
+          : `<div class="stamp off"><span class="c">${i === stamps.length - 1 ? `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>` : i + 1}</span><span class="n" style="color:var(--muted)">${esc(x.name)}</span></div>`).join("")}</div>
+        <div class="bar" style="margin-top:14px"><i style="width:${Math.round((got / stamps.length) * 100)}%"></i></div>
+        <p style="text-align:center;margin:8px 0 0;font-weight:600">${curCert ? `${esc(s.level)} 수료! <button type="button" class="btn small primary" data-cert="${esc(s.level)}">수료증 보기</button>` : `수료까지 <span style="color:var(--warn)">도장 ${stamps.length - got}개</span> 남았어요`}</p>
+        ${CERTS.length ? `<div style="margin-top:14px;display:grid;gap:8px"><b>받은 수료증</b><div class="cert-shelf">
+          ${CERTS.map((c) => `<button type="button" class="cert-tile" data-cert="${esc(c.level)}"><small>CERTIFICATE</small><b>${esc(c.level)}</b><span class="sub">${c.date.replaceAll("-", ".")}</span></button>`).join("")}
+          ${curCert ? "" : `<div class="cert-tile next"><b>${esc(s.level)}</b><span class="sub">곧 받을 수 있어요</span></div>`}</div></div>` : ""}
+      </section>` : "";
+    const celebrate = curCert && curCert.date.startsWith(month)
+      ? `<section class="celebrate"><div><b>축하해요! ${esc(s.name)} 어린이가 ${esc(s.level)}${josa(s.level, "을", "를")} 수료했어요</b><p>드릴 ${curCert.drills.length}개 모두 완성 · ${curCert.date.replaceAll("-", ".")}</p></div><button type="button" class="btn" data-cert="${esc(s.level)}">수료증 보기</button></section>` : "";
+    const hasVid = thisVid || prevVid;
+
+    $("#view").innerHTML = `${celebrate}
+      <!-- 요약: 3초 안에 알 수 있게 -->
+      <section class="ib-sheet" id="sum">
+        <div class="sum-head">
+          <span class="eyebrow">${esc(R.class_name)} · ${mLabel(month)} 리포트</span>
+          <h1>${esc(s.name)}, ${month === maxMonth ? "이번 달" : mLabel(month) + "에"}<br>${headline}</h1>
+          <p class="sub" style="margin:0">${esc(s.level)} 드릴 ${R.drills.length}개 중 <b class="num">${doneN}</b>개 완성 · ${hasPrev ? `지난달보다 <b class="num" style="color:${diff >= 0 ? "var(--good)" : "var(--warn)"}">${diff >= 0 ? "+" : ""}${diff}%p</b>` : "첫 달 기록"} · 이번 달 수업 ${inMonth.length}회</p>
+        </div>
+        ${hasVid ? `<div class="split" style="margin-top:14px">${vid(prevVid, "이전")}${vid(thisVid, "이번 달")}</div>` : ""}
+        <div class="sum-bars" style="margin-top:16px">
+          ${real.map((c) => `<div class="sum-bar" title="${c.label} ${c.v}점"><b>${c.label}</b><div class="track"><i class="bg-${zc(c.v)}" style="width:${Math.max(c.v, 4)}%"></i></div><span class="z z-${zc(c.v)}">${zone(c.v)}${c.d > 0 ? " ▲" : ""}</span></div>`).join("")}
+        </div>
+        ${comment ? `<div style="margin-top:16px;padding:12px 14px;border-radius:14px;background:var(--accent-soft)"><b style="color:var(--accent)">선생님 한마디</b> · ${esc(comment.comment)} <span class="sub">(${md(comment.date)})</span></div>` : ""}
+      </section>
+      ${stampHtml}
+      <button type="button" class="detail-toggle no-print" id="toggleDetail" aria-expanded="${OPEN}" aria-controls="detail">${OPEN ? "자세한 분석표 접기 <span aria-hidden=\"true\">▴</span>" : "자세한 성장 분석표 보기 <span aria-hidden=\"true\">▾</span>"}</button>
+
+      <div id="detail" ${OPEN ? "" : "hidden"}>
       <!-- 머리: 누구의 몇 월 분석표인지 -->
       <section class="ib-sheet ib-head">
         <div class="row between wrap" style="align-items:end">
@@ -2269,13 +3071,8 @@ const PAGES = {
         </table></div>
       </section>
 
-      <!-- 전후 영상 -->
-      <section class="ib-sheet">
-        <h2 class="ib-title">전후 영상 비교</h2>
-        <div class="split">${vid(prevVid, "이전")}${vid(thisVid, "이번 달")}</div>
-      </section>
-
-      ${comment ? `<section class="ib-sheet"><h2 class="ib-title">강사 한마디</h2><p>${esc(comment.comment)}</p><span class="sub">${md(comment.date)} 수업</span></section>` : ""}
+      ${hasVid ? "" : `<section class="ib-sheet"><h2 class="ib-title">전후 영상 비교</h2><div class="split">${vid(prevVid, "이전")}${vid(thisVid, "이번 달")}</div></section>`}
+      </div>
 
       <section class="ib-sheet no-print" id="survey">
         ${surveyed ? `<b>응답해 주셔서 감사합니다.</b>`
@@ -2289,9 +3086,24 @@ const PAGES = {
       <p class="sub" style="text-align:center">물결 · 수영 성장 기록 리포트 · ${esc(R.class_name)}</p>`;
 
     $("#printBtn").addEventListener("click", () => window.print());
+    // 이번 달에 수료했으면 처음 열 때 한 번 축하 화면
+    if (curCert && curCert.date.startsWith(month)) {
+      const k = `mg-cert-${TOKEN}-${curCert.level}`;
+      let seen = false; try { seen = localStorage.getItem(k) === "1"; localStorage.setItem(k, "1"); } catch {}
+      if (!seen) openCert(curCert.level, true);
+    }
+    $("#toggleDetail").addEventListener("click", () => {
+      OPEN = !OPEN;
+      $("#detail").hidden = !OPEN;
+      $("#toggleDetail").setAttribute("aria-expanded", OPEN);
+      $("#toggleDetail").innerHTML = OPEN ? `자세한 분석표 접기 <span aria-hidden="true">▴</span>` : `자세한 성장 분석표 보기 <span aria-hidden="true">▾</span>`;
+      if (OPEN) $("#detail").querySelector(".ib-sheet")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   }
 
   document.addEventListener("click", async (e) => {
+    const cb = e.target.closest("[data-cert]");
+    if (cb) return openCert(cb.dataset.cert, false);
     const a = e.target.closest("[data-a]");
     if (!a) return;
     const { error } = await sb.rpc("submit_survey", { p_token: TOKEN, p_answer: a.dataset.a });
