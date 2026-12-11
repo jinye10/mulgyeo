@@ -456,6 +456,14 @@ textarea { resize: vertical; font: 15px/1.6 var(--sans); }
 /* 회원 현황: 표는 한 줄 전체, 코멘트는 그 아래 */
 .grid-wide { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 #students table { min-width: 860px; }
+#bulkPreview th, #bulkPreview td { white-space: nowrap; padding: 6px 8px; }
+#bulkPreview { overflow-x: auto; }
+.stu-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.stu-tools .pick { flex: 1 1 auto; }
+.stu-sort { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.stu-sort select { width: auto; min-width: 150px; }
+#students tr.grp td { background: var(--accent-soft); color: var(--accent); font-weight: 700; padding: 9px 12px; border-radius: 10px; }
+#students tr.grp td .sub { font-weight: 500; margin-left: 6px; }
 #students th, #students td.sub, #students td .btn { white-space: nowrap; }
 #students td .row { flex-wrap: nowrap; gap: 6px; }
 .guest-note { font-size: 12px; }
@@ -539,6 +547,9 @@ body.embed::before { display: none; }
     padding: 14px; margin-bottom: 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--glass-strong);
   }
   #students td { display: block; padding: 0; border: 0; }
+  #students tr.grp { display: block; padding: 0; margin: 14px 0 8px; border: 0; background: none; }
+  #students tr.grp td { display: block; }
+  .stu-sort { width: 100%; } .stu-sort select { flex: 1; }
   #students td[data-label]::before { content: attr(data-label); display: block; font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
   #students .c-name { grid-column: 1; font-size: 16px; }
   #students .c-class { grid-column: 2; grid-row: 1; text-align: right; }
@@ -907,27 +918,6 @@ details.ops .grid-2 { margin-top: 14px; }
       </div>
     </section>
 
-    <section class="grid-wide">
-      <div class="panel" id="students">
-        <div class="panel-head"><h2>회원 현황</h2><span class="sub">진행률 = 현재 단계 드릴 중 완료한 비율 · 단계를 눌러 승급할 수 있어요</span></div>
-        <div class="table-wrap" id="studentTable"></div>
-      </div>
-      <div class="panel">
-        <div class="panel-head"><h2>최근 강사 코멘트</h2><span class="sub">학부모 리포트에 표시돼요</span></div>
-        <div class="feed" id="feed"></div>
-      </div>
-    </section>
-
-    <!-- 운영 지표는 접어 두기 (필요할 때만 펼쳐 보기) -->
-    <details class="panel ops" id="ops">
-      <summary>운영 지표 · MVP 성공 기준</summary>
-      <section class="kpis" id="kpis" aria-label="주요 지표"></section>
-      <div class="grid-2"><div class="panel" id="criteria" style="box-shadow:none"></div><div class="panel" id="opsNote" style="box-shadow:none">
-        <div class="panel-head"><h2>지표 보는 법</h2></div>
-        <p class="sub">학부모 체감도는 리포트 맨 아래 설문 응답으로, 입력 시간은 기록 화면에서 자동으로 재요. 시범 운영 4주 동안 목표선(체감도 70%, 전화 시간 50% 감소)을 넘는지 확인해요.</p>
-      </div></div>
-    </details>
-
     <section class="panel" id="manage">
       <div class="panel-head"><h2>반·회원 관리</h2><span class="sub">회원을 추가하면 리포트 링크가 자동으로 만들어져요</span></div>
       <div class="grid-2" style="align-items:start">
@@ -967,16 +957,51 @@ details.ops .grid-2 { margin-top: 14px; }
               <label style="flex:1">이름<input id="sName" placeholder="김하늘"></label>
               <label style="width:90px">나이<input id="sAge" type="number" min="3" max="19" placeholder="9"></label>
             </div>
-            <label id="manyFields" hidden>회원 목록 (한 줄에 한 명 · 엑셀에서 이름·나이 두 칸을 복사해 붙여넣어도 돼요)
-              <textarea id="sBulk" rows="6" placeholder="김하늘 9&#10;정바다, 10&#10;윤시우"></textarea>
-              <span class="sub" id="bulkCount"></span>
-            </label>
+            <div id="manyFields" class="list" style="gap:6px" hidden>
+              <label for="sBulk">회원 목록 붙여넣기</label>
+              <p class="sub" style="margin:0">엑셀에서 <b>이름·나이</b> 칸을 드래그해 복사(Ctrl+C)한 뒤 아래에 붙여넣기(Ctrl+V) 하세요. <b>반·단계</b> 칸까지 함께 복사하면 그대로 반영되고, 맨 위 제목 줄(이름, 나이…)은 자동으로 빠져요.</p>
+              <textarea id="sBulk" rows="6" placeholder="김하늘	9&#10;정바다	10&#10;윤시우	8"></textarea>
+              <span class="sub" id="bulkCount" role="status"></span>
+              <div class="table-wrap" id="bulkPreview"></div>
+            </div>
             <label>단계<select id="sLevel" required></select></label>
             <button class="btn primary" id="sSubmit">회원 추가</button>
           </form>
         </div>
       </div>
     </section>
+
+    <section class="grid-wide">
+      <div class="panel" id="students">
+        <div class="panel-head"><h2>회원 현황</h2><span class="sub">진행률 = 현재 단계 드릴 중 완료한 비율 · 단계를 눌러 승급할 수 있어요</span></div>
+        <div class="stu-tools">
+          <div class="pick" id="stuClass" role="group" aria-label="반 고르기"></div>
+          <label class="stu-sort">정렬<select id="stuSort" aria-label="정렬 순서">
+            <option value="name">이름순 (가나다)</option>
+            <option value="age">나이순 (어린 순)</option>
+            <option value="age-desc">나이순 (많은 순)</option>
+            <option value="prog">진행률 높은 순</option>
+            <option value="last">최근 기록 순</option>
+          </select></label>
+        </div>
+        <div class="table-wrap" id="studentTable"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>최근 강사 코멘트</h2><span class="sub">학부모 리포트에 표시돼요</span></div>
+        <div class="feed" id="feed"></div>
+      </div>
+    </section>
+
+    <!-- 운영 지표는 접어 두기 (필요할 때만 펼쳐 보기) -->
+    <details class="panel ops" id="ops">
+      <summary>운영 지표 · MVP 성공 기준</summary>
+      <section class="kpis" id="kpis" aria-label="주요 지표"></section>
+      <div class="grid-2"><div class="panel" id="criteria" style="box-shadow:none"></div><div class="panel" id="opsNote" style="box-shadow:none">
+        <div class="panel-head"><h2>지표 보는 법</h2></div>
+        <p class="sub">학부모 체감도는 리포트 맨 아래 설문 응답으로, 입력 시간은 기록 화면에서 자동으로 재요. 시범 운영 4주 동안 목표선(체감도 70%, 전화 시간 50% 감소)을 넘는지 확인해요.</p>
+      </div></div>
+    </details>
+
   </main>
 </div>
 </template>
@@ -1537,8 +1562,8 @@ function renderSide(active, teacherName) {
   const items = [
     ["home", "?p=teacher", "대시보드", ICON.home, "홈"],
     ["record", "?p=calendar", "수업 캘린더", ICON.cal, "일정"],
-    ["students", "?p=teacher#students", "회원 현황", ICON.users, "회원"],
     ["manage", "?p=teacher#manage", "반·회원 관리", ICON.gear, "관리"],
+    ["students", "?p=teacher#students", "회원 현황", ICON.users, "회원"],
   ];
   $("#side").innerHTML = `
     <a class="brand" href="index.html" title="물결 소개 페이지로"><b>물결</b><span>수영 성장 기록 리포트</span></a>
@@ -1934,22 +1959,9 @@ const PAGES = {
       </div>
       ${callBlock(calls.error ? null : calls.data || [], user.id)}`;
 
-    // ---------- 회원 현황 ----------
-    const sorted = [...students].sort((a, b) => a.cls.created_at.localeCompare(b.cls.created_at) || a.name.localeCompare(b.name, "ko"));
-    $("#studentTable").innerHTML = sorted.length ? `
-      <table>
-        <thead><tr><th>회원</th><th>반</th><th>단계</th><th>진행률</th><th>최근 기록</th><th>리포트</th></tr></thead>
-        <tbody>${sorted.map((s) => `
-          <tr>
-            <td class="c-name"><b>${esc(s.name)}</b> <span class="sub">${s.age ? s.age + "세" : ""}</span></td>
-            <td class="sub c-class" data-label="반">${esc(s.cls.name)}</td>
-            <td class="c-level" data-label="단계"><select class="level-select" data-level-for="${s.id}" data-name="${esc(s.name)}" aria-label="${esc(s.name)} 단계 바꾸기">${levels.map((l) => `<option ${l === s.level ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></td>
-            <td class="c-prog" data-label="진행률"><div class="row" style="gap:10px"><div class="bar"><i style="width:${s.progress}%"></i></div><span class="num">${s.progress}%</span></div></td>
-            <td class="sub num c-last" data-label="최근 기록">${s.last ? (s.last === TODAY ? "오늘" : md(s.last)) : "–"}</td>
-            <td class="c-actions"><div class="row"><button class="btn small primary" data-share="${s.report_token}" data-name="${esc(s.name)}">보내기</button><a class="btn small" href="?p=report&t=${s.report_token}">보기</a><button class="btn small" data-relink="${s.id}" data-name="${esc(s.name)}" title="예전 링크를 막고 새 링크를 만들어요">새 링크</button></div></td>
-          </tr>`).join("")}</tbody>
-      </table>` : `<p class="sub">회원이 없어요.</p>`;
-
+    // ---------- 회원 현황 (반별 묶음 · 정렬) ----------
+    STU = { students, levels, classes };
+    renderStudents();
     // ---------- 최근 코멘트 ----------
     const names = Object.fromEntries(students.map((s) => [s.id, s]));
     const feed = sessions.filter((x) => x.comment && names[x.student_id]).slice(-6).reverse();
@@ -1962,7 +1974,7 @@ const PAGES = {
       <div class="class-card">
         <div class="row between"><h3>${esc(c.name)} <span class="sub">${esc(c.schedule || "")}</span></h3>
           <div class="row"><span class="sub">${(c.students || []).length}명</span><button class="btn small" data-edit-class="${c.id}">설정</button></div></div>
-        <div class="chips">${(c.students || []).map((s) => `
+        <div class="chips">${[...(c.students || [])].sort(SORTS[STU_VIEW.sort] && STU_VIEW.sort !== "prog" && STU_VIEW.sort !== "last" ? SORTS[STU_VIEW.sort] : SORTS.name).map((s) => `
           <span class="chip">${esc(s.name)} <button class="linkish" data-del-student="${s.id}" data-name="${esc(s.name)}" aria-label="${esc(s.name)} 삭제" style="border:0;background:none;color:var(--muted);cursor:pointer;padding:0 0 0 2px">×</button></span>`).join("") || `<span class="sub">회원 없음</span>`}</div>
       </div>`).join("");
     CLASSES = classes;
@@ -1971,6 +1983,51 @@ const PAGES = {
 
     if (location.hash) document.querySelector(location.hash === "#today" ? "#today-anchor" : location.hash)?.scrollIntoView();
   }
+
+  // 회원 현황 표: 반 고르기(전체/반별) + 정렬(이름·나이·진행률·최근 기록), 고른 값은 이 기기에 기억
+  let STU = null;
+  const STU_KEY = "mg-stu-view";
+  let STU_VIEW = { cls: "all", sort: "name" };
+  try { STU_VIEW = { ...STU_VIEW, ...JSON.parse(localStorage.getItem(STU_KEY) || "{}") }; } catch {}
+  const SORTS = {
+    name: (a, b) => a.name.localeCompare(b.name, "ko"),
+    age: (a, b) => (a.age ?? 99) - (b.age ?? 99) || a.name.localeCompare(b.name, "ko"),
+    "age-desc": (a, b) => (b.age ?? -1) - (a.age ?? -1) || a.name.localeCompare(b.name, "ko"),
+    prog: (a, b) => b.progress - a.progress || a.name.localeCompare(b.name, "ko"),
+    last: (a, b) => (b.last || "").localeCompare(a.last || "") || a.name.localeCompare(b.name, "ko"),
+  };
+  function renderStudents() {
+    if (!STU) return;
+    const { students, levels, classes } = STU;
+    if (STU_VIEW.cls !== "all" && !classes.some((c) => c.id === STU_VIEW.cls)) STU_VIEW.cls = "all";
+    if (!SORTS[STU_VIEW.sort]) STU_VIEW.sort = "name";
+    $("#stuSort").value = STU_VIEW.sort;
+    $("#stuClass").innerHTML = [["all", `전체 ${students.length}`], ...classes.map((c) => [c.id, `${c.name} ${(c.students || []).length}`])]
+      .map(([id, label]) => `<button type="button" data-stu-class="${id}" class="${STU_VIEW.cls === id ? "on" : ""}" aria-pressed="${STU_VIEW.cls === id}">${esc(label)}</button>`).join("");
+    const groups = classes.filter((c) => STU_VIEW.cls === "all" || c.id === STU_VIEW.cls)
+      .map((c) => ({ c, list: students.filter((s) => s.cls.id === c.id).sort(SORTS[STU_VIEW.sort]) }));
+    const row = (s) => `
+          <tr>
+            <td class="c-name"><b>${esc(s.name)}</b> <span class="sub">${s.age ? s.age + "세" : ""}</span></td>
+            <td class="sub c-class" data-label="반">${esc(s.cls.name)}</td>
+            <td class="c-level" data-label="단계"><select class="level-select" data-level-for="${s.id}" data-name="${esc(s.name)}" aria-label="${esc(s.name)} 단계 바꾸기">${levels.map((l) => `<option ${l === s.level ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></td>
+            <td class="c-prog" data-label="진행률"><div class="row" style="gap:10px"><div class="bar"><i style="width:${s.progress}%"></i></div><span class="num">${s.progress}%</span></div></td>
+            <td class="sub num c-last" data-label="최근 기록">${s.last ? (s.last === TODAY ? "오늘" : md(s.last)) : "–"}</td>
+            <td class="c-actions"><div class="row"><button class="btn small primary" data-share="${s.report_token}" data-name="${esc(s.name)}">보내기</button><a class="btn small" href="?p=report&t=${s.report_token}">보기</a><button class="btn small" data-relink="${s.id}" data-name="${esc(s.name)}" title="예전 링크를 막고 새 링크를 만들어요">새 링크</button></div></td>
+          </tr>`;
+    $("#studentTable").innerHTML = students.length ? `
+      <table>
+        <thead><tr><th>회원</th><th>반</th><th>단계</th><th>진행률</th><th>최근 기록</th><th>리포트</th></tr></thead>
+        <tbody>${groups.map(({ c, list }) => `
+          <tr class="grp"><td colspan="6">${esc(c.name)}<span class="sub">${esc(c.schedule || "")} · ${list.length}명</span></td></tr>
+          ${list.length ? list.map(row).join("") : `<tr><td colspan="6" class="sub">이 반에는 아직 회원이 없어요.</td></tr>`}`).join("")}</tbody>
+      </table>` : `<p class="sub">회원이 없어요.</p>`;
+  }
+  $("#stuSort").addEventListener("change", () => { STU_VIEW.sort = $("#stuSort").value; try { localStorage.setItem(STU_KEY, JSON.stringify(STU_VIEW)); } catch {} renderStudents(); });
+  $("#stuClass").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-stu-class]"); if (!b) return;
+    STU_VIEW.cls = b.dataset.stuClass; try { localStorage.setItem(STU_KEY, JSON.stringify(STU_VIEW)); } catch {} renderStudents();
+  });
 
   function kpi(label, value, extra, foot) {
     return `<div class="panel kpi"><span class="label">${label}</span><div class="value">${value}</div>${extra}<span class="foot">${foot}</span></div>`;
@@ -2017,11 +2074,70 @@ const PAGES = {
 
   // ---------- 회원 추가: 한 명 / 여러 명 ----------
   let ADD_MODE = "one";
+  // 엑셀·한글표·메모장에서 붙여넣은 명단 읽기
+  // - 칸 구분: 탭(엑셀) → 쉼표 → 띄어쓰기 순서로 판단
+  // - 제목 줄(이름/나이/반/단계)이 있으면 그 순서대로, 없으면 칸 내용을 보고 짐작
+  // - 반·단계 칸이 있으면 그 값으로, 없으면 아래에서 고른 반·단계로
   function parseBulk(text) {
-    return text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).map((l) => {
-      const m = l.match(/^(.+?)[\s,\t]+(\d{1,2})\s*(세)?$/);
-      return m ? { name: m[1].replace(/[,\t]+$/, "").trim(), age: Number(m[2]) } : { name: l.replace(/[,\t]+$/, "").trim(), age: null };
-    }).filter((x) => x.name);
+    const classes = CLASSES || [], levels = (STU && STU.levels) || [];
+    const norm = (v) => String(v || "").replace(/\s+/g, "").toLowerCase();
+    const findClass = (v) => classes.find((c) => norm(c.name) === norm(v));
+    const findLevel = (v) => levels.find((l) => norm(l) === norm(v));
+    const isAge = (v) => /^\d{1,2}\s*(세|살)?$/.test(String(v).trim());
+    const lines = text.split(/\r?\n/).map((l) => l.replace(/\s+$/, "")).filter((l) => l.trim());
+    const split = (l) => (l.includes("\t") ? l.split("\t") : l.includes(",") ? l.split(",") : l.trim().split(/\s+/)).map((x) => x.trim());
+    let cols = null, start = 0;
+    if (lines.length) {
+      const h = split(lines[0]);
+      if (h.some((x) => /^(이름|성명|회원|회원명|아이 ?이름)$/.test(x))) {
+        cols = {};
+        h.forEach((x, i) => {
+          if (/이름|성명|회원/.test(x) && cols.name == null) cols.name = i;
+          else if (/나이|연령|만나이/.test(x)) cols.age = i;
+          else if (/^반|반이름|수업/.test(x)) cols.cls = i;
+          else if (/단계|레벨|급수/.test(x)) cols.level = i;
+        });
+        start = 1;
+      }
+    }
+    const fallbackCls = $("#sClass").value, fallbackLevel = $("#sLevel").value;
+    const exist = new Set(((STU && STU.students) || []).map((x) => x.cls.id + "|" + norm(x.name)));
+    const seen = new Set();
+    return lines.slice(start).map((l) => {
+      const cells = split(l).filter((x, i, a) => x || cols); // 빈 칸은 제목 줄이 있을 때만 자리 유지
+      let name = "", age = null, cls = null, level = null;
+      if (cols) {
+        name = cells[cols.name] || "";
+        if (cols.age != null && isAge(cells[cols.age] || "")) age = parseInt(cells[cols.age], 10);
+        if (cols.cls != null) cls = findClass(cells[cols.cls]) || null;
+        if (cols.level != null) level = findLevel(cells[cols.level]) || null;
+      } else {
+        cells.forEach((x) => {
+          if (!x) return;
+          if (age == null && isAge(x)) age = parseInt(x, 10);
+          else if (!cls && findClass(x)) cls = findClass(x);
+          else if (!level && findLevel(x)) level = findLevel(x);
+          else if (!name) name = x;
+        });
+      }
+      name = name.replace(/\s+/g, " ").trim();
+      const class_id = cls ? cls.id : fallbackCls;
+      const key = class_id + "|" + norm(name);
+      const status = !name ? "skip-empty" : exist.has(key) ? "skip-exist" : seen.has(key) ? "skip-dup" : "ok";
+      seen.add(key);
+      return { name, age: age && age >= 3 && age <= 19 ? age : age ? null : null, rawAge: age, class_id, level: level || fallbackLevel, status,
+        clsName: (cls || classes.find((c) => c.id === class_id) || {}).name || "" };
+    }).filter((x) => x.name || x.status !== "skip-empty");
+  }
+  function previewBulk() {
+    const list = parseBulk($("#sBulk").value);
+    const ok = list.filter((x) => x.status === "ok").length, skip = list.length - ok;
+    $("#bulkCount").textContent = list.length ? `${ok}명을 추가해요${skip ? ` · ${skip}명은 건너뛰어요` : ""}` : "";
+    const why = { "skip-exist": "이미 있는 회원", "skip-dup": "목록에 두 번", "skip-empty": "이름 없음" };
+    $("#bulkPreview").innerHTML = list.length ? `<table style="min-width:0;font-size:13px">
+      <thead><tr><th>이름</th><th>나이</th><th>반</th><th>단계</th><th></th></tr></thead>
+      <tbody>${list.slice(0, 50).map((x) => `<tr style="${x.status === "ok" ? "" : "opacity:.5"}"><td><b>${esc(x.name || "–")}</b></td><td class="num">${x.age ?? (x.rawAge ? `<span style="color:var(--warn)">${x.rawAge}?</span>` : "–")}</td><td>${esc(x.clsName)}</td><td>${esc(x.level)}</td><td class="sub">${x.status === "ok" ? "추가" : why[x.status]}</td></tr>`).join("")}</tbody>
+    </table>${list.length > 50 ? `<p class="sub">외 ${list.length - 50}명</p>` : ""}` : "";
   }
   $("#pickAddMode").addEventListener("click", (e) => {
     const b = e.target.closest("[data-mode]"); if (!b) return;
@@ -2031,10 +2147,9 @@ const PAGES = {
     $("#manyFields").hidden = ADD_MODE !== "many";
     $("#sSubmit").textContent = ADD_MODE === "one" ? "회원 추가" : "여러 명 추가";
   });
-  $("#sBulk").addEventListener("input", () => {
-    const n = parseBulk($("#sBulk").value).length;
-    $("#bulkCount").textContent = n ? `${n}명을 추가해요` : "";
-  });
+  $("#sBulk").addEventListener("input", previewBulk);
+  $("#sClass").addEventListener("change", () => { if (ADD_MODE === "many") previewBulk(); });
+  $("#sLevel").addEventListener("change", () => { if (ADD_MODE === "many") previewBulk(); });
   $("#studentForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const base = { class_id: $("#sClass").value, level: $("#sLevel").value };
@@ -2045,12 +2160,14 @@ const PAGES = {
       if (!name) return toast("이름을 입력해 주세요.");
       rows = [{ ...base, name, age: $("#sAge").value ? Number($("#sAge").value) : null }];
     } else {
-      rows = parseBulk($("#sBulk").value).map((x) => ({ ...base, ...x }));
-      if (!rows.length) return toast("회원 목록을 붙여넣어 주세요.");
+      const all = parseBulk($("#sBulk").value);
+      rows = all.filter((x) => x.status === "ok").map((x) => ({ class_id: x.class_id, level: x.level, name: x.name, age: x.age }));
+      if (!all.length) return toast("회원 목록을 붙여넣어 주세요.");
+      if (!rows.length) return toast("새로 추가할 회원이 없어요. (모두 이미 있는 회원이에요)");
     }
     const { error } = await sb.from("students").insert(rows);
     if (error) return toast("추가하지 못했어요: " + error.message);
-    $("#sName").value = ""; $("#sAge").value = ""; $("#sBulk").value = ""; $("#bulkCount").textContent = "";
+    $("#sName").value = ""; $("#sAge").value = ""; $("#sBulk").value = ""; $("#bulkCount").textContent = ""; $("#bulkPreview").innerHTML = "";
     toast(rows.length > 1 ? `${rows.length}명을 추가했어요.` : "회원을 추가했어요. 회원 현황에서 리포트를 보낼 수 있어요.");
     load();
   });
@@ -2927,16 +3044,6 @@ const PAGES = {
     let surveyed = false;
     try { surveyed = localStorage.getItem(`mg-survey-${TOKEN}-${month}`) === "1"; } catch {}
 
-    // ---------- 한 문장 요약 ----------
-    const real = cs.map((c, i) => ({ ...c, d: csPrev && !c.empty && !csPrev[i].empty ? c.v - csPrev[i].v : null, pv: csPrev && !csPrev[i].empty ? csPrev[i].v : null })).filter((c) => !c.empty);
-    const newly = real.filter((c) => c.v >= 80 && (c.pv == null ? !hasPrev ? false : true : c.pv < 80)).sort((a, b) => b.v - a.v)[0];
-    const most = [...real].filter((c) => c.d > 0).sort((a, b) => b.d - a.d)[0];
-    const doneN = R.drills.filter((d) => st[d.id] === "done").length;
-    const headline = R.drills.length && doneN === R.drills.length ? `${esc(s.level)} 드릴을 모두 완성했어요`
-      : newly ? `${OBJ[newly.id]} 완성했어요`
-      : most ? `${SUBJ[most.id]} 가장 많이 늘었어요`
-      : nextGoals.length ? `<b>${esc(nextGoals[0].name)}</b> 연습 중이에요` : "꾸준히 연습하고 있어요";
-    const zc = (v) => (v >= 80 ? "good" : v >= 40 ? "mid" : "low");
     // ---------- 스탬프판 · 수료증 ----------
     const dd = doneDates(month);
     CERTS = certsAt(month);
@@ -2959,26 +3066,8 @@ const PAGES = {
       </section>` : "";
     const celebrate = curCert && curCert.date.startsWith(month)
       ? `<section class="celebrate"><div><b>축하해요! ${esc(s.name)} 어린이가 ${esc(s.level)}${josa(s.level, "을", "를")} 수료했어요</b><p>드릴 ${curCert.drills.length}개 모두 완성 · ${curCert.date.replaceAll("-", ".")}</p></div><button type="button" class="btn" data-cert="${esc(s.level)}">수료증 보기</button></section>` : "";
-    const hasVid = thisVid || prevVid;
 
     $("#view").innerHTML = `${celebrate}
-      <!-- 요약: 3초 안에 알 수 있게 -->
-      <section class="ib-sheet" id="sum">
-        <div class="sum-head">
-          <span class="eyebrow">${esc(R.class_name)} · ${mLabel(month)} 리포트</span>
-          <h1>${esc(s.name)}, ${month === maxMonth ? "이번 달" : mLabel(month) + "에"}<br>${headline}</h1>
-          <p class="sub" style="margin:0">${esc(s.level)} 드릴 ${R.drills.length}개 중 <b class="num">${doneN}</b>개 완성 · ${hasPrev ? `지난달보다 <b class="num" style="color:${diff >= 0 ? "var(--good)" : "var(--warn)"}">${diff >= 0 ? "+" : ""}${diff}%p</b>` : "첫 달 기록"} · 이번 달 수업 ${inMonth.length}회</p>
-        </div>
-        ${hasVid ? `<div class="split" style="margin-top:14px">${vid(prevVid, "이전")}${vid(thisVid, "이번 달")}</div>` : ""}
-        <div class="sum-bars" style="margin-top:16px">
-          ${real.map((c) => `<div class="sum-bar" title="${c.label} ${c.v}점"><b>${c.label}</b><div class="track"><i class="bg-${zc(c.v)}" style="width:${Math.max(c.v, 4)}%"></i></div><span class="z z-${zc(c.v)}">${zone(c.v)}${c.d > 0 ? " ▲" : ""}</span></div>`).join("")}
-        </div>
-        ${comment ? `<div style="margin-top:16px;padding:12px 14px;border-radius:14px;background:var(--accent-soft)"><b style="color:var(--accent)">선생님 한마디</b> · ${esc(comment.comment)} <span class="sub">(${md(comment.date)})</span></div>` : ""}
-      </section>
-      ${stampHtml}
-      <button type="button" class="detail-toggle no-print" id="toggleDetail" aria-expanded="${OPEN}" aria-controls="detail">${OPEN ? "자세한 분석표 접기 <span aria-hidden=\"true\">▴</span>" : "자세한 성장 분석표 보기 <span aria-hidden=\"true\">▾</span>"}</button>
-
-      <div id="detail" ${OPEN ? "" : "hidden"}>
       <!-- 머리: 누구의 몇 월 분석표인지 -->
       <section class="ib-sheet ib-head">
         <div class="row between wrap" style="align-items:end">
@@ -3057,6 +3146,8 @@ const PAGES = {
           : `<p><b>${esc(s.level)}의 모든 드릴을 완성했어요! 🎉</b></p><p class="sub">강사님과 다음 단계를 이야기해 보세요.</p>`}
       </section>
 
+      ${stampHtml}
+
       <!-- 변화 추이 -->
       <section class="ib-sheet">
         <h2 class="ib-title">변화 추이 <span class="sub">최근 ${hist.length}개월</span></h2>
@@ -3071,8 +3162,13 @@ const PAGES = {
         </table></div>
       </section>
 
-      ${hasVid ? "" : `<section class="ib-sheet"><h2 class="ib-title">전후 영상 비교</h2><div class="split">${vid(prevVid, "이전")}${vid(thisVid, "이번 달")}</div></section>`}
-      </div>
+      <!-- 전후 영상 -->
+      <section class="ib-sheet">
+        <h2 class="ib-title">전후 영상 비교</h2>
+        <div class="split">${vid(prevVid, "이전")}${vid(thisVid, "이번 달")}</div>
+      </section>
+
+      ${comment ? `<section class="ib-sheet"><h2 class="ib-title">강사 한마디</h2><p>${esc(comment.comment)}</p><span class="sub">${md(comment.date)} 수업</span></section>` : ""}
 
       <section class="ib-sheet no-print" id="survey">
         ${surveyed ? `<b>응답해 주셔서 감사합니다.</b>`
@@ -3092,13 +3188,6 @@ const PAGES = {
       let seen = false; try { seen = localStorage.getItem(k) === "1"; localStorage.setItem(k, "1"); } catch {}
       if (!seen) openCert(curCert.level, true);
     }
-    $("#toggleDetail").addEventListener("click", () => {
-      OPEN = !OPEN;
-      $("#detail").hidden = !OPEN;
-      $("#toggleDetail").setAttribute("aria-expanded", OPEN);
-      $("#toggleDetail").innerHTML = OPEN ? `자세한 분석표 접기 <span aria-hidden="true">▴</span>` : `자세한 성장 분석표 보기 <span aria-hidden="true">▾</span>`;
-      if (OPEN) $("#detail").querySelector(".ib-sheet")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
   }
 
   document.addEventListener("click", async (e) => {
