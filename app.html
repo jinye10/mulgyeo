@@ -6,7 +6,7 @@
   <title>물결</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
   <script>
   // =========================================================
@@ -830,7 +830,275 @@ details.ops .grid-2 { margin-top: 14px; }
 @media (min-width: 900px) { .solo.report #view > #sum, .solo.report #view > .detail-toggle { grid-column: 1 / -1; } }
 .page-head .btn { white-space: nowrap; }
 
-  </style>
+  
+/* =========================================================
+   물결 v2 · 기록장 톤
+   종이 같은 따뜻한 흰 바탕, 연한 베이지 메뉴, 얇은 선, 파스텔 상자, 작은 색 태그
+   (Notion DESIGN.md의 배치·여백 원칙 참고 · 리포트는 인바디 결과지 형식)
+   ========================================================= */
+:root, :root[data-theme="light"] {
+  --bg: #fbfaf7; --bg-glow-a: transparent; --bg-glow-b: transparent;
+  --glass: #ffffff; --glass-strong: #ffffff; --side: #f6f5f4; --side-on: #ebe9e5;
+  --ink: #37352f; --muted: #787671; --line: #e5e3df; --line-strong: #c8c4be;
+  --accent: #2b2a27; --accent-ink: #ffffff; --accent-soft: #f0eeec; --link: #0b6bcb;
+  --spark: #0b6bcb; --spark-dot: transparent; --track: #ede9e4;
+  --good: #16702e; --good-soft: #d9f3e1; --warn: #a14700; --warn-soft: #ffe8d4;
+  --sky: #dcecfa; --sky-ink: #0b3a66; --mint: #d9f3e1; --mint-ink: #0f4d22; --peach: #ffe8d4; --peach-ink: #793400;
+  --lav: #e6e0f5; --lav-ink: #391c57; --yel: #fef7d6; --yel-ink: #5c4800; --gray-tag: #f0eeec; --gray-ink: #5d5b54;
+  --shadow: none; --radius: 12px;
+  --display: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #191919; --glass: #202020; --glass-strong: #252525; --side: #1f1f1f; --side-on: #2c2c2b;
+    --ink: #e9e7e4; --muted: #9b9a97; --line: #2f2f2e; --line-strong: #474644;
+    --accent: #e9e7e4; --accent-ink: #191919; --accent-soft: #2c2c2b; --link: #5ea8f2; --spark: #5ea8f2; --track: #333230;
+    --good: #6fcf8a; --good-soft: rgba(111,207,138,.14); --warn: #f0a46b; --warn-soft: rgba(240,164,107,.14);
+    --sky: rgba(94,168,242,.16); --sky-ink: #a9d1fa; --mint: rgba(111,207,138,.15); --mint-ink: #a6e6b8; --peach: rgba(240,164,107,.16); --peach-ink: #f6c39c;
+    --lav: rgba(170,140,230,.16); --lav-ink: #d3c4f5; --yel: rgba(240,210,100,.14); --yel-ink: #f1dd96; --gray-tag: #2c2c2b; --gray-ink: #c4c2bd;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #191919; --glass: #202020; --glass-strong: #252525; --side: #1f1f1f; --side-on: #2c2c2b;
+  --ink: #e9e7e4; --muted: #9b9a97; --line: #2f2f2e; --line-strong: #474644;
+  --accent: #e9e7e4; --accent-ink: #191919; --accent-soft: #2c2c2b; --link: #5ea8f2; --spark: #5ea8f2; --track: #333230;
+  --good: #6fcf8a; --good-soft: rgba(111,207,138,.14); --warn: #f0a46b; --warn-soft: rgba(240,164,107,.14);
+  --sky: rgba(94,168,242,.16); --sky-ink: #a9d1fa; --mint: rgba(111,207,138,.15); --mint-ink: #a6e6b8; --peach: rgba(240,164,107,.16); --peach-ink: #f6c39c;
+  --lav: rgba(170,140,230,.16); --lav-ink: #d3c4f5; --yel: rgba(240,210,100,.14); --yel-ink: #f1dd96; --gray-tag: #2c2c2b; --gray-ink: #c4c2bd;
+  color-scheme: dark;
+}
+body { background: var(--bg); font: 15px/1.6 var(--sans); letter-spacing: -0.01em; }
+body::before { display: none; }
+.wave-lines, .panel-wave { background-image: none !important; }
+.wave-deco { display: none !important; }
+a { color: var(--link); }
+h1 { font: 700 30px/1.25 var(--display); letter-spacing: -0.02em; }
+h2 { font-size: 18px; font-weight: 600; }
+h3 { font-size: 15px; font-weight: 600; }
+.eyebrow { letter-spacing: 0; text-transform: none; font-size: 13px; font-weight: 500; }
+
+/* 상자 */
+.panel { background: var(--glass); border: 1px solid var(--line); border-radius: 12px; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.class-card { background: var(--glass); border-radius: 12px; }
+.panel-wave { background: none; border: 0; box-shadow: none; padding: 6px 2px 2px; border-radius: 0; }
+.page-head { align-items: flex-end; }
+
+/* 버튼 · 입력 */
+.btn { border-radius: 8px; border: 1px solid var(--line-strong); background: var(--glass); font: 500 14px var(--sans); transition: background .15s; }
+.btn:hover { transform: none; box-shadow: none; background: var(--side); }
+.btn.primary { background: #191919; border-color: #191919; color: #fff; }
+.btn.primary:hover { background: #000; }
+:root[data-theme="dark"] .btn.primary { background: #e9e7e4; border-color: #e9e7e4; color: #191919; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.primary { background: #e9e7e4; border-color: #e9e7e4; color: #191919; } }
+.btn.small { border-radius: 6px; font-size: 13px; }
+input, select, textarea { border-radius: 8px; border-color: var(--line-strong); background: var(--glass); }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--spark); outline-offset: 0; border-color: transparent; }
+label { color: var(--muted); font-weight: 500; }
+
+/* 태그 (상태 칩) */
+.chip { border-radius: 6px; border: 0; background: var(--gray-tag); color: var(--gray-ink); font-size: 12.5px; padding: 2px 8px; }
+.chip.done { background: var(--sky); color: var(--sky-ink); }
+.chip.good { background: var(--mint); color: var(--mint-ink); }
+.chip.warn { background: var(--peach); color: var(--peach-ink); }
+.bar { height: 6px; background: var(--track); }
+.bar i { background: var(--ink); }
+.pick button { border-radius: 99px; background: var(--glass); border-color: var(--line); color: var(--ink); font-weight: 500; }
+.pick button.on { background: #191919; border-color: #191919; color: #fff; }
+:root[data-theme="dark"] .pick button.on { background: #e9e7e4; color: #191919; border-color: #e9e7e4; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pick button.on { background: #e9e7e4; color: #191919; border-color: #e9e7e4; } }
+.notice { background: var(--yel); color: var(--yel-ink); border: 0; border-radius: 10px; }
+
+/* 왼쪽 메뉴 */
+.side { background: var(--side); backdrop-filter: none; -webkit-backdrop-filter: none; border-right: 1px solid var(--line); padding: 16px 10px; gap: 16px; }
+.brand b { font: 700 18px/1.2 var(--sans); letter-spacing: -0.02em; }
+.brand span { font-size: 12px; }
+.nav { gap: 1px; }
+.nav a { border-radius: 6px; padding: 7px 10px; font-weight: 500; color: var(--ink); }
+.nav a svg { width: 17px; height: 17px; color: var(--muted); }
+.nav a:hover { background: var(--side-on); }
+.nav a.on { background: var(--side-on); color: var(--ink); box-shadow: none; font-weight: 600; }
+.nav a.on svg { color: var(--ink); }
+.side .me { background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 12px 10px 0; }
+@media (max-width: 760px) {
+  .side { background: var(--bg); border-bottom: 1px solid var(--line); }
+  .nav { background: var(--glass); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .nav a.on { background: var(--side-on); }
+}
+
+/* 강사 홈 */
+.hero { background: var(--sky); color: var(--sky-ink); box-shadow: none; border-radius: 12px; padding: 18px 20px; }
+.hero h2 { color: var(--sky-ink); font-size: 22px; font-weight: 600; }
+.hero p { color: var(--sky-ink); opacity: .85; }
+.hero .tag { background: rgba(255,255,255,.65); color: var(--sky-ink); border-radius: 6px; font-weight: 600; }
+.hero .go { background: #191919; color: #fff; border-radius: 8px; font-size: 15px; font-weight: 500; min-height: 44px; padding: 11px 20px; }
+.hero.done { background: var(--mint); color: var(--mint-ink); }
+.hero.done h2, .hero.done p, .hero.done .tag { color: var(--mint-ink); }
+:root[data-theme="dark"] .hero .tag { background: rgba(0,0,0,.2); }
+.todo { gap: 0; }
+.todo-item { background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 11px 2px; }
+.todo-item.hot { background: none; }
+.todo-item .ic { background: var(--gray-tag); color: var(--ink); border-radius: 6px; width: 32px; height: 32px; }
+.todo-item.hot .ic { background: var(--peach); color: var(--peach-ink); }
+details.ops > summary { font-weight: 600; }
+#students tr.grp td { background: var(--side); color: var(--ink); border-radius: 6px; }
+.stu-sort select { border-radius: 99px; }
+.kpi .value { font-weight: 700; }
+
+/* 기록 화면 */
+.rec-bar i, .roster button.cur { background: #191919; border-color: #191919; color: #fff; }
+.roster button { border-radius: 99px; font-weight: 500; }
+.roster button.saved::after { color: var(--good); }
+.tri3 button { border-radius: 6px; height: 44px; width: 58px; border-color: var(--line); background: var(--glass); font-size: 12px; }
+.tri3 button b { font-size: 15px; }
+.tri3 button.on[data-v="done"] { background: var(--mint); border-color: var(--mint-ink); color: var(--mint-ink); }
+.tri3 button.on[data-v="doing"] { background: var(--peach); border-color: var(--peach-ink); color: var(--peach-ink); }
+.tri3 button.on[data-v="none"] { background: var(--gray-tag); border-color: var(--gray-ink); color: var(--gray-ink); }
+.drill { border-bottom: 1px solid var(--line); }
+.drill .up { color: var(--good); }
+.quick-notes button { background: var(--yel); color: var(--yel-ink); border: 0; border-radius: 6px; }
+
+/* 보내기 */
+.send-done .ok { background: var(--mint); color: var(--mint-ink); }
+.send-row .up { color: var(--good); }
+
+/* 캘린더 */
+.seg { border-radius: 8px; background: var(--glass); }
+.seg button { border-radius: 6px; font-weight: 500; color: var(--muted); }
+.seg button.on { background: #191919; color: #fff; }
+.wk-h.today { background: var(--sky); color: var(--sky-ink); }
+.wk-h.today span { color: var(--sky-ink); }
+.wk-c.today { background: rgba(11, 107, 203, .04); }
+.ev, .mcell .chip2 { border-radius: 6px; }
+.ev-done { background: var(--mint); color: var(--mint-ink); border-color: transparent; }
+.ev-part, .ev-miss { background: var(--peach); color: var(--peach-ink); border-color: transparent; }
+.ev-today { background: var(--sky); color: var(--sky-ink); border: 1px solid var(--sky-ink); box-shadow: none; }
+.ev-future, .ev-empty { background: var(--glass); color: var(--ink); border-color: var(--line); }
+.ev-extra { background: var(--lav); color: var(--lav-ink); border-color: transparent; }
+.ev-etc { background: var(--yel); color: var(--yel-ink); border-color: transparent; }
+.mcell { border-radius: 8px; background: var(--glass); }
+.mcell.today .d { background: #191919; color: #fff; }
+.mcell.sel, .wk-h.sel { box-shadow: inset 0 0 0 2px var(--ink); }
+.day-item { border-radius: 8px; }
+.cal-legend i { border-radius: 3px; }
+
+/* 축하 · 수료증 · 스탬프 */
+.celebrate { background: var(--mint); color: var(--mint-ink); border-radius: 12px; }
+.celebrate p { color: var(--mint-ink); opacity: .85; }
+.celebrate .btn { background: #191919; color: #fff; }
+.cert-wrap.party-wrap { background: #2a2926; }
+.stamp.on .c { border: 0; background: var(--ink); color: var(--bg); }
+.stamp.new .c { border: 2px solid var(--peach-ink); background: var(--peach); color: var(--peach-ink); box-shadow: none; }
+.stamp.off .c { border: 1px dashed var(--line-strong); }
+.stamp.new .n { color: var(--peach-ink); }
+.sheet { border-radius: 12px; }
+
+/* ---------- 학부모 리포트: 인바디 결과지 형식 ---------- */
+.solo.report { max-width: 980px; }
+.solo.report #view { display: block !important; }
+.solo.report #view > * + * { margin-top: 14px; }
+.rp { background: #fffdf8; color: #222; border: 1px solid #e6e1d6; padding: 28px 30px; font-size: 13px; line-height: 1.5; }
+:root[data-theme="dark"] .rp { background: #1f1e1c; color: #ece9e4; border-color: #34322e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rp { background: #1f1e1c; color: #ece9e4; border-color: #34322e; } }
+.rp { --rp-ink: #222; --rp-mute: #6f6a60; --rp-line: #d9d4c8; --rp-head: #ece7dc; --rp-z1: #f3efe6; --rp-z2: #e9e4d8; --rp-z3: #ddd7c9; --rp-acc: #0b6bcb; }
+:root[data-theme="dark"] .rp { --rp-ink: #ece9e4; --rp-mute: #a29d93; --rp-line: #3b3934; --rp-head: #2a2825; --rp-z1: #26241f; --rp-z2: #2e2c27; --rp-z3: #37342e; --rp-acc: #5ea8f2; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rp { --rp-ink: #ece9e4; --rp-mute: #a29d93; --rp-line: #3b3934; --rp-head: #2a2825; --rp-z1: #26241f; --rp-z2: #2e2c27; --rp-z3: #37342e; --rp-acc: #5ea8f2; } }
+.rp-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; border-bottom: 3px solid var(--rp-ink); padding-bottom: 8px; }
+.rp-top h1 { font: 700 24px/1.2 var(--sans); margin: 2px 0 0; }
+.rp-en { font-size: 10.5px; letter-spacing: .12em; color: var(--rp-mute); font-weight: 600; }
+.rp-brand { text-align: right; display: grid; gap: 2px; justify-items: end; }
+.rp-brand b { font-size: 18px; color: var(--rp-acc); }
+.rp-brand span { font-size: 11.5px; color: var(--rp-mute); }
+.rp table { min-width: 0; font-size: 13px; }
+.rp-id { width: 100%; border-collapse: collapse; margin-top: 10px; table-layout: fixed; text-align: center; }
+.rp-id th { background: var(--rp-head); color: var(--rp-mute); font-size: 11px; font-weight: 600; padding: 4px 6px; border: 1px solid var(--rp-line); letter-spacing: 0; text-align: center; }
+.rp-id td { font-weight: 700; padding: 6px; border: 1px solid var(--rp-line); background: transparent; overflow-wrap: anywhere; }
+.rp-grid { display: grid; grid-template-columns: minmax(0, 1fr) 230px; grid-template-areas: "main score" "main side"; grid-template-rows: auto 1fr; gap: 6px 24px; align-items: start; }
+.rp-main { grid-area: main; min-width: 0; }
+.rp-score { grid-area: score; margin-top: 14px; }
+.rp-side { grid-area: side; min-width: 0; }
+.rp-sec { margin-top: 14px; }
+.rp-sec > h2, .rp-blk > h2 { display: flex; align-items: baseline; gap: 8px; border-bottom: 2px solid var(--rp-ink); padding-bottom: 4px; margin: 0; font-size: 15px; font-weight: 700; }
+.rp-sec > h2 small { font-size: 10.5px; color: var(--rp-mute); font-weight: 500; letter-spacing: .04em; }
+.rp-blk { margin-top: 14px; }
+.rp-blk > h2 { font-size: 13.5px; }
+.rp-comp { width: 100%; border-collapse: collapse; margin-top: 8px; text-align: center; }
+.rp-comp th { background: var(--rp-head); font-size: 11px; font-weight: 600; padding: 5px 6px; border: 1px solid var(--rp-line); color: inherit; letter-spacing: 0; text-align: center; }
+.rp-comp td { padding: 5px 6px; border: 1px solid var(--rp-line); }
+.rp-comp td:first-child, .rp-comp th:first-child { text-align: left; font-weight: 600; }
+.rp-comp .m { color: var(--rp-mute); }
+.rp-scale { display: grid; grid-template-columns: 84px minmax(0, 1fr) 48px; align-items: end; font-size: 10.5px; color: var(--rp-mute); padding-top: 8px; }
+.rp-scale .z { display: grid; grid-template-columns: 2fr 2fr 1fr; text-align: center; border-bottom: 1px solid var(--rp-line); }
+.rp-scale .z span:nth-child(1) { background: var(--rp-z1); } .rp-scale .z span:nth-child(2) { background: var(--rp-z2); } .rp-scale .z span:nth-child(3) { background: var(--rp-z3); }
+.rp-ticks { display: grid; grid-template-columns: 84px minmax(0, 1fr) 48px; font-size: 9.5px; color: var(--rp-mute); }
+.rp-ticks div { display: flex; justify-content: space-between; }
+.rp-row { display: grid; grid-template-columns: 84px minmax(0, 1fr) 48px; align-items: center; padding: 6px 0; border-bottom: 1px dotted var(--rp-line); }
+.rp-row b { font-size: 13.5px; } .rp-row small { display: block; font-size: 10.5px; color: var(--rp-mute); }
+.rp-track { position: relative; height: 14px; background: linear-gradient(90deg, var(--rp-z1) 0 40%, var(--rp-z2) 40% 80%, var(--rp-z3) 80%); }
+.rp-track i { position: absolute; left: 0; top: 3px; height: 8px; background: var(--rp-ink); }
+.rp-v { text-align: right; font-weight: 700; font-size: 13.5px; line-height: 1.2; }
+.rp-v small { display: block; font-size: 10.5px; font-weight: 600; color: var(--rp-mute); }
+.rp-v small.up { color: var(--rp-acc); } .rp-v small.down { color: #c2410c; }
+.rp-row.empty { opacity: .5; }
+.rp-parts { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: center; margin-top: 8px; }
+.rp-parts .col { display: grid; gap: 8px; }
+.rp-part { border: 1px solid var(--rp-line); padding: 5px 8px; }
+.rp-part small { display: block; font-size: 10.5px; color: var(--rp-mute); }
+.rp-part b { font-size: 16px; } .rp-part span { font-size: 10.5px; color: var(--rp-mute); margin-left: 3px; }
+.rp-parts svg { width: 104px; height: auto; }
+.rp-hist { margin-top: 6px; }
+.rp-hrow { display: grid; grid-template-columns: 66px minmax(0, 1fr); align-items: center; border-bottom: 1px dotted var(--rp-line); padding: 4px 0; }
+.rp-hrow b { font-size: 12.5px; }
+.rp-hrow svg { display: block; width: 100%; height: 30px; }
+.rp-hmon, .rp-hval { display: grid; text-align: center; font-size: 10.5px; color: var(--rp-mute); }
+.rp-drills { width: 100%; border-collapse: collapse; margin-top: 8px; }
+.rp-drills td { padding: 5px 4px; border-bottom: 1px dotted var(--rp-line); }
+.rp-drills td:last-child { text-align: right; white-space: nowrap; }
+.rp-mark { display: inline-block; min-width: 54px; text-align: center; font-size: 11.5px; font-weight: 600; padding: 1px 6px; border: 1px solid var(--rp-line); }
+.rp-mark.done { background: var(--rp-ink); color: #fffdf8; border-color: var(--rp-ink); }
+:root[data-theme="dark"] .rp-mark.done { color: #1f1e1c; }
+.rp-mark.doing { border-color: var(--rp-ink); }
+.rp-scorebox { border: 2px solid var(--rp-ink); padding: 12px; text-align: center; }
+.rp-scorebox .t { font-size: 12px; font-weight: 700; }
+.rp-scorebox .n { font-size: 50px; font-weight: 700; line-height: 1.1; letter-spacing: -1px; }
+.rp-scorebox .n small { font-size: 14px; font-weight: 500; letter-spacing: 0; }
+.rp-scorebox .g { font-size: 13px; font-weight: 600; }
+.rp-scorebox .f { font-size: 10.5px; color: var(--rp-mute); line-height: 1.5; margin-top: 4px; }
+.rp-scorebox .d { margin-top: 6px; font-size: 12.5px; font-weight: 600; color: var(--rp-acc); }
+.rp-kv { width: 100%; border-collapse: collapse; margin-top: 6px; }
+.rp-kv td { padding: 5px 0; border-bottom: 1px dotted var(--rp-line); font-size: 12.5px; }
+.rp-kv td:first-child { color: var(--rp-mute); width: 64px; vertical-align: top; }
+.rp-kv td:last-child { text-align: right; font-weight: 700; }
+.rp-stamps { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.rp-stamps span { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 9.5px; font-weight: 700; border: 1px dashed var(--rp-line); color: var(--rp-mute); }
+.rp-stamps span.on { background: var(--rp-ink); color: #fffdf8; border: 0; }
+:root[data-theme="dark"] .rp-stamps span.on { color: #1f1e1c; }
+.rp-stamps span.new { background: transparent; color: var(--rp-acc); border: 2px solid var(--rp-acc); }
+.rp-certs { display: grid; gap: 4px; margin-top: 6px; }
+.rp-certs button { text-align: left; border: 1px solid #c9a24a; background: #fffaf0; color: #222; padding: 6px 8px; font: inherit; font-size: 12px; cursor: pointer; }
+.rp-certs button small { display: block; font-size: 9.5px; letter-spacing: .15em; color: #9a7a35; font-weight: 700; }
+.rp-side .split { margin-top: 8px; gap: 6px; }
+.rp-side .vbox video, .rp-side .vbox .empty { aspect-ratio: 4 / 3; border-radius: 0; }
+.rp-note { margin: 6px 0 0; font-size: 12.5px; line-height: 1.6; }
+.rp-foot { margin-top: 12px; border-top: 1px solid var(--rp-line); padding-top: 6px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 10.5px; color: var(--rp-mute); }
+.solo.report .topbar { padding-top: 16px; }
+#survey.ib-sheet { background: var(--glass); border-radius: 12px; box-shadow: none; }
+@media (max-width: 760px) {
+  .rp { padding: 18px 14px; margin: 0 -4px; }
+  .rp-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "score" "main" "side"; grid-template-rows: auto; }
+  .rp-id { font-size: 12px; }
+  .rp-id.six { display: none; }
+  .rp-id.three { display: table; }
+}
+@media (min-width: 761px) { .rp-id.three { display: none; } }
+@media print {
+  .rp { border: 0; padding: 0; background: #fff; color: #000; }
+  .solo.report { max-width: none; }
+  #survey, .celebrate { display: none !important; }
+}
+</style>
 </head>
 <body>
 <!--
@@ -2975,7 +3243,7 @@ const PAGES = {
   function bodySvg(cs) {
     const by = Object.fromEntries(cs.map((c) => [c.id, c]));
     const op = (id) => (by[id].empty ? 0.06 : 0.14 + (0.86 * by[id].v) / 100);
-    const part = (id, shape) => `<g><title>${by[id].label} ${by[id].empty ? "이 단계엔 없음" : by[id].v + "점 · " + zone(by[id].v)}</title>${shape.replace("/>", ` fill="var(--accent)" fill-opacity="${op(id).toFixed(2)}" stroke="var(--line)" stroke-width="1.5"/>`)}</g>`;
+    const part = (id, shape) => `<g><title>${by[id].label} ${by[id].empty ? "이 단계엔 없음" : by[id].v + "점 · " + zone(by[id].v)}</title>${shape.replace("/>", ` fill="currentColor" fill-opacity="${op(id).toFixed(2)}" stroke="currentColor" stroke-opacity=".6" stroke-width="1"/>`)}</g>`;
     return `<svg viewBox="0 0 160 230" class="ib-body" role="img" aria-label="영역별 분석 몸 그림">
       ${part("breath", `<circle cx="80" cy="28" r="20"/>`)}
       ${part("arm", `<rect x="26" y="56" width="18" height="84" rx="9" transform="rotate(12 35 56)"/>`)}
@@ -3067,108 +3335,109 @@ const PAGES = {
     const celebrate = curCert && curCert.date.startsWith(month)
       ? `<section class="celebrate"><div><b>축하해요! ${esc(s.name)} 어린이가 ${esc(s.level)}${josa(s.level, "을", "를")} 수료했어요</b><p>드릴 ${curCert.drills.length}개 모두 완성 · ${curCert.date.replaceAll("-", ".")}</p></div><button type="button" class="btn" data-cert="${esc(s.level)}">수료증 보기</button></section>` : "";
 
-    $("#view").innerHTML = `${celebrate}
-      <!-- 머리: 누구의 몇 월 분석표인지 -->
-      <section class="ib-sheet ib-head">
-        <div class="row between wrap" style="align-items:end">
-          <div><span class="eyebrow">수영 성장 분석표</span><h1>${esc(s.name)}의 ${mLabel(month)} 리포트</h1></div>
-          <button type="button" class="btn small no-print" id="printBtn">PDF로 저장</button>
-        </div>
-        <dl class="ib-meta">
-          <div><dt>나이</dt><dd>${s.age ? s.age + "세" : "–"}</dd></div>
-          <div><dt>반</dt><dd>${esc(R.class_name)}</dd></div>
-          <div><dt>단계</dt><dd>${esc(s.level)}</dd></div>
-          <div><dt>담당</dt><dd>${esc(R.teacher_name || "")} 강사</dd></div>
-          <div><dt>최근 기록</dt><dd class="num">${lastDate ? md(lastDate) : "–"}</dd></div>
-          <div><dt>이번 달 수업</dt><dd class="num">${inMonth.length}회</dd></div>
-        </dl>
-      </section>
+    // ---------- 인바디 결과지 형식 ----------
+    const doneN = R.drills.filter((d) => st[d.id] === "done").length;
+    const doingN = R.drills.filter((d) => st[d.id] === "doing").length;
+    const noneN = R.drills.length - doneN - doingN;
+    const attend = Math.round((Math.min(inMonth.length, 8) / 8) * 100);
+    const prevLessons = hasPrev ? lessonsIn(shift(month, -1)) : null;
+    const dTxt = (d) => (d == null ? "" : d > 0 ? `<small class="up">▲${d}</small>` : d < 0 ? `<small class="down">▼${Math.abs(d)}</small>` : `<small>–</small>`);
+    const scaleHead = `<div class="rp-scale" aria-hidden="true"><span></span><div class="z"><span>연습 필요</span><span>성장 중</span><span>완성</span></div><span></span></div>
+      <div class="rp-ticks" aria-hidden="true"><span></span><div><span>0</span><span>20</span><span>40</span><span>60</span><span>80</span><span>100</span></div><span></span></div>`;
+    const rowHtml = (label, sub, v, d, empty) => empty
+      ? `<div class="rp-row empty"><div><b>${label}</b><small>${sub}</small></div><div class="rp-track"></div><div class="rp-v">–<small>해당 없음</small></div></div>`
+      : `<div class="rp-row" title="${label} ${v}점 · ${zone(v)}"><div><b>${label}</b><small>${sub}</small></div><div class="rp-track"><i style="width:${Math.max(v, 2)}%"></i></div><div class="rp-v">${v}${dTxt(d)}</div></div>`;
+    const PART = { breath: "머리", arm: "팔", form: "몸통", kick: "다리" };
+    const csBy = Object.fromEntries(cs.map((c) => [c.id, c]));
+    const partBox = (id) => { const c = csBy[id]; return `<div class="rp-part"><small>${PART[id]} · ${c.label}</small>${c.empty ? `<b>–</b><span>해당 없음</span>` : `<b>${c.v}</b><span>${zone(c.v)}</span>`}</div>`; };
+    const spark = (vals, mx) => {
+      const W = 300, H = 46, n = vals.length, X = (i) => (n === 1 ? W / 2 : 20 + (i * (W - 40)) / (n - 1)), Y = (v) => H - 6 - (Math.min(v, mx) / mx) * (H - 14);
+      return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${n > 1 ? `<polyline points="${vals.map((v, i) => X(i) + "," + Y(v)).join(" ")}" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/>` : ""}${vals.map((v, i) => `<circle cx="${X(i)}" cy="${Y(v)}" r="3" fill="${i === n - 1 ? "currentColor" : "var(--rp-bg, #fffdf8)"}" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`).join("")}</svg>`;
+    };
+    const hcols = `grid-template-columns:repeat(${hist.length},1fr)`;
+    const hrow = (label, vals, mx, unit) => `<div class="rp-hrow"><b>${label}</b><div>${spark(vals, mx)}<div class="rp-hval" style="${hcols}">${vals.map((v) => `<span>${v}${unit}</span>`).join("")}</div></div></div>`;
+    const MARK = { done: "○ 완성", doing: "△ 연습 중", none: "✕ 아직" };
+    const idItems = [["이름", esc(s.name)], ["나이", s.age ? s.age + "세" : "–"], ["반", esc(R.class_name)], ["단계", esc(s.level)], ["담당", esc(R.teacher_name || "") + " 강사"], ["기록일", lastDate ? lastDate.replaceAll("-", ".") : "–"]];
+    const idTable = (items, cls) => `<table class="rp-id ${cls}"><tr>${items.map(([k]) => `<th>${k}</th>`).join("")}</tr><tr>${items.map(([, v]) => `<td>${v}</td>`).join("")}</tr></table>`;
 
-      <!-- 성장 점수 -->
-      <section class="ib-sheet ib-score">
-        <h2 class="ib-title">성장 점수</h2>
-        <div class="ib-score-row">
-          <div class="ib-score-num"><b class="num">${score}</b><span>/ 100점</span></div>
-          <div class="list" style="gap:6px">
-            <span class="chip ${gradeChip}" style="justify-self:start">${gradeText}</span>
-            <div class="row" style="gap:16px;flex-wrap:wrap">
-              <span><span class="sub">진행률</span> <b class="num">${now}%</b></span>
-              <span><span class="sub">지난달 대비</span> <b class="num">${hasPrev ? (diff >= 0 ? "+" : "") + diff + "%p" : "첫 달"}</b></span>
+    $("#view").innerHTML = `${celebrate}
+      <article class="rp">
+        <header class="rp-top">
+          <div><span class="rp-en">SWIM GROWTH ANALYSIS</span><h1>수영 성장 분석표</h1></div>
+          <div class="rp-brand"><b>물결</b><span>${esc(R.class_name)} · ${month.slice(0, 4)}년 ${mLabel(month)}</span><button type="button" class="btn small no-print" id="printBtn">PDF로 저장</button></div>
+        </header>
+        ${idTable(idItems, "six")}
+        ${idTable(idItems.slice(0, 3), "three")}${idTable(idItems.slice(3), "three")}
+
+        <div class="rp-grid">
+          <div class="rp-main">
+            <section class="rp-sec"><h2>성장 구성 분석 <small>GROWTH COMPOSITION</small></h2>
+              <table class="rp-comp">
+                <tr><th>항목</th><th>구분</th><th>값</th><th>기준</th></tr>
+                <tr><td>수업 횟수</td><td class="m">이번 달 출석</td><td><b>${inMonth.length}회</b></td><td class="m">8회 기준${prevLessons != null ? ` · 지난달 ${prevLessons}회` : ""}</td></tr>
+                <tr><td>완성 드릴</td><td class="m">○ 완성</td><td><b>${doneN}개</b></td><td class="m">총 ${R.drills.length}개</td></tr>
+                <tr><td>연습 중 드릴</td><td class="m">△ 연습 중</td><td><b>${doingN}개</b></td><td class="m"></td></tr>
+                <tr><td>시작 전 드릴</td><td class="m">✕ 아직</td><td><b>${noneN}개</b></td><td class="m"></td></tr>
+              </table>
+            </section>
+
+            <section class="rp-sec"><h2>기술 분석 <small>SKILL ANALYSIS · ${esc(s.level)}</small></h2>
+              ${scaleHead}
+              ${cs.map((c, i) => rowHtml(c.label, c.empty ? "" : `드릴 ${c.drills.length}개`, c.v, csPrev && !c.empty && !csPrev[i].empty ? c.v - csPrev[i].v : null, c.empty)).join("")}
+            </section>
+
+            <section class="rp-sec"><h2>진행 분석 <small>PROGRESS ANALYSIS</small></h2>
+              ${scaleHead}
+              ${rowHtml("진행률", "완성 ÷ 전체 드릴", now, hasPrev ? diff : null, false)}
+              ${rowHtml("출석", `${inMonth.length}회 · 8회 기준`, attend, prevLessons != null ? attend - Math.round((Math.min(prevLessons, 8) / 8) * 100) : null, false)}
+            </section>
+
+            <section class="rp-sec"><h2>부위별 분석 <small>SEGMENTAL ANALYSIS</small></h2>
+              <div class="rp-parts"><div class="col">${partBox("breath")}${partBox("arm")}</div>${bodySvg(cs)}<div class="col">${partBox("form")}${partBox("kick")}</div></div>
+            </section>
+
+            <section class="rp-sec"><h2>변화 추이 <small>HISTORY · 최근 ${hist.length}개월</small></h2>
+              <div class="rp-hist">
+                <div class="rp-hrow" aria-hidden="true"><span></span><div class="rp-hmon" style="${hcols}">${hist.map((h) => `<span>${mLabel(h.key)}</span>`).join("")}</div></div>
+                ${hrow("진행률", hist.map((h) => h.p), 100, "%")}
+                ${hrow("성장 점수", hist.map((h) => h.sc), 100, "")}
+                ${hrow("수업 횟수", hist.map((h) => h.n), 8, "회")}
+              </div>
+            </section>
+
+            <section class="rp-sec"><h2>드릴 상세 <small>DRILLS</small></h2>
+              <table class="rp-drills">${R.drills.map((d) => { const v = st[d.id] || "none"; return `<tr><td>${esc(d.name)}</td><td><span class="rp-mark ${v}">${MARK[v]}</span></td></tr>`; }).join("")}</table>
+            </section>
+          </div>
+
+          <div class="rp-score">
+            <div class="rp-scorebox">
+              <div class="t">성장 점수</div>
+              <div class="n">${score}<small>/100점</small></div>
+              <div class="g">${gradeText}</div>
+              <div class="f">* 진행률 60% + 수업 횟수 20% + 지난달 대비 성장 20%</div>
+              ${hasPrev ? `<div class="d">지난달보다 ${diff >= 0 ? "+" : ""}${diff}%p ${diff > 0 ? "▲" : diff < 0 ? "▼" : ""}</div>` : `<div class="d">첫 달 기록</div>`}
             </div>
           </div>
+
+          <aside class="rp-side">
+            <section class="rp-blk"><h2>다음 목표</h2>
+              ${remain.length
+                ? `<table class="rp-kv"><tr><td>목표 드릴</td><td>${nextGoals.map((d) => esc(d.name)).join("<br>")}</td></tr><tr><td>수료까지</td><td>드릴 ${remain.length}개</td></tr></table>`
+                : `<p class="rp-note"><b>${esc(s.level)}의 모든 드릴을 완성했어요!</b> 강사님과 다음 단계를 이야기해 보세요.</p>`}
+            </section>
+            ${R.drills.length ? `<section class="rp-blk"><h2>스탬프판</h2>
+              <div class="rp-stamps">${stamps.map((x, i) => x.date ? `<span class="on ${x.date.startsWith(month) ? "new" : ""}" title="${esc(x.name)} · ${md(x.date)} 완성">${x.date.startsWith(month) ? "NEW" : md(x.date)}</span>` : `<span title="${esc(x.name)}">${i + 1}</span>`).join("")}</div>
+              <p class="rp-note" style="color:var(--rp-mute)">${esc(s.level)} · ${stamps.length}개 중 ${got}개${fresh ? ` · 이번 달 새 도장 ${fresh}개` : ""}</p>
+              ${curCert ? `<button type="button" class="btn small primary no-print" data-cert="${esc(s.level)}" style="margin-top:6px">수료증 보기</button>` : `<p class="rp-note">수료까지 <b>도장 ${stamps.length - got}개</b></p>`}
+              ${CERTS.length ? `<div class="rp-certs">${CERTS.map((c) => `<button type="button" data-cert="${esc(c.level)}"><small>CERTIFICATE</small><b>${esc(c.level)}</b> · ${c.date.replaceAll("-", ".")}</button>`).join("")}</div>` : ""}
+            </section>` : ""}
+            <section class="rp-blk"><h2>전후 영상</h2><div class="split">${vid(prevVid, "이전")}${vid(thisVid, "이번 달")}</div></section>
+            ${comment ? `<section class="rp-blk"><h2>강사 한마디</h2><p class="rp-note">${esc(comment.comment)}</p><span class="rp-en" style="letter-spacing:0">${md(comment.date)} 수업 · ${esc(R.teacher_name || "")} 강사</span></section>` : ""}
+          </aside>
         </div>
-        <div class="bar ib-progress"><i style="width:${now}%"></i></div>
-        <details class="sub"><summary>점수는 어떻게 계산하나요?</summary>
-          진행률(현재 단계 드릴 중 완료한 비율) 60% + 이번 달 수업 횟수(8회면 만점) 20% + 지난달보다 오른 정도(+25%p면 만점) 20%로 계산해요. 첫 달은 향상 대신 진행률을 써요.</details>
-      </section>
-
-      <!-- 기술 분석: 영역별 막대 -->
-      <section class="ib-sheet">
-        <h2 class="ib-title">기술 분석 <span class="sub">${esc(s.level)} 드릴 기준</span></h2>
-        <div class="ib-bars">
-          <div class="ib-row ib-scale" aria-hidden="true"><span></span><div class="ib-zones"><span>연습 필요</span><span>성장 중</span><span>완성</span></div><span></span></div>
-          ${cs.map((c, i) => c.empty
-            ? `<div class="ib-row is-empty"><div class="ib-label"><b>${c.label}</b></div><div class="ib-track"><div class="ib-zones"><span></span><span></span><span></span></div></div><span class="sub ib-val">해당 없음</span></div>`
-            : `<div class="ib-row" title="${c.label} ${c.v}점 · ${zone(c.v)}">
-                <div class="ib-label"><b>${c.label}</b><span class="sub">드릴 ${c.drills.length}개</span></div>
-                <div class="ib-track"><div class="ib-zones"><span></span><span></span><span></span></div><i style="width:${Math.max(c.v, 3)}%"></i></div>
-                <span class="ib-val"><b class="num">${c.v}</b>${delta(c, i)}</span>
-              </div>`).join("")}
-        </div>
-        <p class="sub">드릴마다 완료 100 · 연습 중 50 · 시작 전 0으로 매겨 영역별 평균을 냈어요.${csPrev ? " ▲▼는 지난달과 비교한 변화예요." : ""}</p>
-      </section>
-
-      <!-- 영역별 분석: 몸 그림 -->
-      <section class="ib-sheet">
-        <h2 class="ib-title">영역별 분석</h2>
-        <div class="ib-body-wrap">
-          ${bodySvg(cs)}
-          <ul class="ib-legend">
-            ${cs.map((c) => `<li><span class="ib-dot" style="opacity:${c.empty ? 0.15 : 0.25 + (0.75 * c.v) / 100}"></span><b>${c.label}</b><span class="sub part">${{ breath: "머리", arm: "팔", form: "몸통", kick: "다리" }[c.id]}</span><span class="ib-legend-v">${c.empty ? `<span class="sub">해당 없음</span>` : `<b class="num">${c.v}</b> <span class="chip ${c.v >= 80 ? "good" : c.v >= 40 ? "done" : ""}">${zone(c.v)}</span>`}</span></li>`).join("")}
-          </ul>
-        </div>
-        <p class="sub">색이 진할수록 그 영역을 잘 해내고 있다는 뜻이에요.</p>
-      </section>
-
-      <!-- 드릴 상세 -->
-      <section class="ib-sheet">
-        <h2 class="ib-title">드릴 상세</h2>
-        <ul class="ib-drills">
-          ${R.drills.map((d) => { const v = st[d.id] || "none"; return `<li><span>${esc(d.name)}</span><span class="chip ${v === "done" ? "done" : ""}">${LABEL[v]}</span></li>`; }).join("")}
-        </ul>
-      </section>
-
-      <!-- 다음 목표 -->
-      <section class="ib-sheet ib-goal">
-        <h2 class="ib-title">다음 목표</h2>
-        ${remain.length
-          ? `<p>${nextGoals.map((d) => `<b>${esc(d.name)}</b>`).join(", ")} 완성하기</p><p class="sub">${esc(s.level)} 완성까지 남은 드릴 <b class="num">${remain.length}</b>개</p>`
-          : `<p><b>${esc(s.level)}의 모든 드릴을 완성했어요! 🎉</b></p><p class="sub">강사님과 다음 단계를 이야기해 보세요.</p>`}
-      </section>
-
-      ${stampHtml}
-
-      <!-- 변화 추이 -->
-      <section class="ib-sheet">
-        <h2 class="ib-title">변화 추이 <span class="sub">최근 ${hist.length}개월</span></h2>
-        ${historySvg(hist)}
-        <div class="table-wrap"><table class="ib-hist">
-          <thead><tr><th></th>${hist.map((h) => `<th class="num">${mLabel(h.key)}</th>`).join("")}</tr></thead>
-          <tbody>
-            <tr><th>진행률</th>${hist.map((h) => `<td class="num">${h.p}%</td>`).join("")}</tr>
-            <tr><th>수업 횟수</th>${hist.map((h) => `<td class="num">${h.n}회</td>`).join("")}</tr>
-            <tr><th>성장 점수</th>${hist.map((h) => `<td class="num"><b>${h.sc}</b></td>`).join("")}</tr>
-          </tbody>
-        </table></div>
-      </section>
-
-      <!-- 전후 영상 -->
-      <section class="ib-sheet">
-        <h2 class="ib-title">전후 영상 비교</h2>
-        <div class="split">${vid(prevVid, "이전")}${vid(thisVid, "이번 달")}</div>
-      </section>
-
-      ${comment ? `<section class="ib-sheet"><h2 class="ib-title">강사 한마디</h2><p>${esc(comment.comment)}</p><span class="sub">${md(comment.date)} 수업</span></section>` : ""}
+        <footer class="rp-foot"><span>드릴마다 완성 100 · 연습 중 50 · 아직 0으로 매겨 영역별 평균을 냈어요.${csPrev ? " ▲▼는 지난달 대비 변화예요." : ""}</span><span>물결 · 수영 성장 기록 리포트</span></footer>
+      </article>
 
       <section class="ib-sheet no-print" id="survey">
         ${surveyed ? `<b>응답해 주셔서 감사합니다.</b>`
